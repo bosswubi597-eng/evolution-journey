@@ -92,6 +92,9 @@ kbd{background:#fff;color:#234;border-radius:5px;padding:0 6px;font-family:inher
 #dnap{background:#0009;border-radius:10px;padding:6px 10px;font-size:12px;width:210px;line-height:1.45;margin-top:2px}#dnap .dh{color:#8fffe1;font-weight:bold;margin:2px 0}#dnap .dbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:4px 0;background:#fff2}#dnap .dbar i{display:block;height:100%}#dnap .dl{display:flex;gap:4px;align-items:center}#dnap .dl b{margin-left:auto;color:#ffe27a}#dnap .dl small{color:#9e9;font-size:10px}#dnap .dt{margin:2px 0}#dnap .dt small{display:block;color:#acd;font-size:10.5px;margin-left:18px}#edright #dnap{width:auto;margin-top:8px}
 .lb.fierce{background:#a01830ee;color:#fff;border:2px solid #ff8a8a;font-weight:bold}
 .pb.hard{filter:grayscale(1);opacity:.55}.pb small.lk{color:#ffb0b0;display:block}
+#shipyard{z-index:58;background:rgba(3,22,40,.8)}.sy{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.sy button{border:3px solid transparent;border-radius:12px;background:#ffffff18;color:#fff;padding:8px 10px;min-width:120px;font-size:14px}.sy button em{font-style:normal;font-size:30px;display:block}.sy button small{display:block;color:#9cd;font-size:11px}.sy button.sel{border-color:#ffe27a;background:#ffe27a33}.sy .sw{min-width:44px;height:44px}#shipyard h3{color:#8fffe1;margin:12px 0 6px}
+#bossbar{position:fixed;bottom:178px;left:50%;transform:translateX(-50%);z-index:22;width:min(520px,60vw);text-align:center;color:#fff;text-shadow:0 2px 4px #000}#bossbar div{height:16px;background:#0008;border-radius:9px;overflow:hidden;border:2px solid #fff8;margin-top:3px}#bossbar i{display:block;height:100%;background:linear-gradient(90deg,#b06aff,#ff4a8a)}
+#formov{z-index:60;background:rgba(0,10,20,.55)}.fcard{text-align:center;border:4px solid;max-width:520px}.fcard .fic{font-size:84px;line-height:1;animation:pop .6s}.fcard h1{margin:4px 0 8px;font-size:34px}.fcard h2{margin:6px 0 0;color:#fff}.fcard p{color:#e6f6fb;font-size:16px}
 #modscreen{z-index:55;background:rgba(3,22,32,.94)}
 #modwrap{display:flex;gap:12px;width:97vw;height:92vh;max-width:1250px}
 #modleft{width:285px;overflow:auto;background:#0d2f3e;border-radius:16px;padding:10px;border:1px solid #fff2}
@@ -121,9 +124,10 @@ kbd{background:#fff;color:#234;border-radius:5px;padding:0 6px;font-family:inher
 <div id="labels"></div>
 <div id="hud" class="hide"><div id="stagebar">
 <div class="sn" data-s="cell"><i class="fill"></i><span>🦠 細胞</span></div>
-<div class="sn" data-s="editor"><i class="fill"></i><span>🧬 編輯器</span></div>
 <div class="sn" data-s="creature"><i class="fill"></i><span>🦎 生物</span></div>
 <div class="sn" data-s="tribe"><i class="fill"></i><span>🛖 部落</span></div>
+<div class="sn" data-s="sail"><i class="fill"></i><span>⛵ 航海</span></div>
+<div class="sn" data-s="battle"><i class="fill"></i><span>⚔️ 決戰</span></div>
 </div><div id="dnabox">🧬 <span id="dna">0</span></div></div>
 <button id="menuBtn" class="hide">☰ 選單</button>
 <button id="muteBtn">🔊</button>
@@ -131,6 +135,9 @@ kbd{background:#fff;color:#234;border-radius:5px;padding:0 6px;font-family:inher
 <div id="prompt"></div>
 <div id="toast"></div>
 <div id="actions"></div>
+<div id="shipyard" class="overlay hide"></div>
+<div id="bossbar" class="hide"></div>
+<div id="formov" class="overlay hide"></div>
 <div id="modscreen" class="overlay hide"><div id="modwrap">
  <div id="modleft"><h3>🧩 零件清單</h3><div id="modList"></div></div>
  <div id="modcenter"><div id="modtop"><b>🧬 細胞改造（遊戲暫停中）</b><button id="modSingle"><span id="modMode"></span></button></div><canvas id="modc" width="560" height="460"></canvas><div id="modhint">點左邊的零件 → 點細胞身上任何位置裝上 · 拖曳零件換位置 · 右鍵或拖到紅圈外移除</div></div>
@@ -155,8 +162,8 @@ kbd{background:#fff;color:#234;border-radius:5px;padding:0 6px;font-family:inher
  <div id="edDna"></div><button id="edDone">完成 ✓ 出發！</button></div>
 </div>
 <div id="menu" class="overlay"><div class="card">
- <h1>演化之旅</h1><div class="sub">從潮池裡的一顆小細胞，進化成統一全島的部落！</div>
- <div class="stages"><div><em>🦠</em>細胞</div><div><em>🧬</em>編輯器</div><div><em>🦎</em>生物</div><div><em>🛖</em>部落</div></div>
+ <h1>演化之旅</h1><div class="sub">從星球原始海洋裡的一顆小細胞，吃什麼就變什麼，最後揚帆出海迎戰深海巨獸！</div>
+ <div class="stages"><div><em>🦠</em>細胞</div><div><em>🦎</em>生物</div><div><em>🛖</em>部落</div><div><em>⛵</em>航海</div><div><em>⚔️</em>決戰</div></div>
  <button class="mb" id="btnNew">🌊 開始新遊戲</button>
  <button class="mb alt" id="btnCont">▶ 繼續遊戲</button>
  <button class="mb alt" id="btnHelp">📖 玩法說明</button>
@@ -165,9 +172,11 @@ kbd{background:#fff;color:#234;border-radius:5px;padding:0 6px;font-family:inher
 <div id="help" class="overlay hide"><div class="card">
  <h2>📖 怎麼玩</h2>
  <h3>🦠 第一階段：細胞</h3><ul><li>滑鼠移到哪裡，細胞就游到哪裡（也可以用 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>）。</li><li>草食細胞吃綠色藻類，肉食細胞吃紅色肉塊、可以咬比自己小的細胞。</li><li>小心紅色的獵食細胞和紫色的刺刺細胞！撿到金色「零件化石」可以解鎖尖刺、鞭毛、嘴巴、眼睛。</li><li>吃東西長大、收集 🧬 DNA，成長條滿了就能上岸。</li><li>🧬 <b>吃什麼就像什麼！</b>比自己小很多的細胞（有虛線圈）可以直接吞掉，打倒的細胞會掉出彩色 DNA。刺球菌、電光蟲、飛速鞘毛蟲、硬殼藻、毒液水母、隆視眼蟲……還有光合藻、硬殼種子、氣泡藻，各有不同特色。某種 DNA 到 12% 外表開始改變，30% 得到能力（例如電光蟲 → <kbd>Q</kbd> 電擊），60% 能力會變強。</li><li>🧩 <b>按 <kbd>F</kbd> 打開改造畫面（遊戲會暫停）</b>：左邊是所有零件（嘴巴、尖刺、鉗爪、鞭毛、鰭、硬殼、眼點……），灰色的還沒解鎖。咬傷或打倒有某種零件的細胞就能解鎖它，也可以長大或花 DNA 解鎖。選好零件後點細胞身上任何位置裝上、拖曳換位置、右鍵移除。按 <kbd>A</kbd> 切換「單選／連續」放置。</li><li>🥤 <b>吸管嘴</b>：在發光的「💧清泉」裡喝水就會飽。<kbd>R</kbd> 吼叫可以嚇跑比你小的細胞，<kbd>M</kbd> 打開大地圖。</li><li>☠️ 小心<b>巨口吞噬菌</b>：又大又兇、會追你咬你！打倒牠吃掉 DNA，可以得到「巨顎」超強咬力，還能解鎖巨顎口。</li></ul>
- <h3>🧬 第二階段：生物編輯器</h3><ul><li>拖曳白色圓點調整脊椎，滾輪改粗細，按「加一節」讓身體變長。</li><li>選零件後點身體裝上：腳（速度）、利牙（攻擊）、眼睛和翅膀（社交）……零件會影響能力。</li><li>可以換顏色和花紋，幫你的物種取名字！</li></ul>
- <h3>🦎 第三階段：生物</h3><ul><li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走路，<kbd>空白鍵</kbd> 跳（有翅膀可以滑翔），按住滑鼠拖曳轉鏡頭，滾輪縮放。</li><li>靠近其他生物：按 <kbd>1</kbd> 唱歌、<kbd>2</kbd> 跳舞、<kbd>3</kbd> 擺姿勢，照牠想看的順序表演就能交朋友；按 <kbd>F</kbd> 攻擊。</li><li><kbd>E</kbd> 吃果子或肉、撿骨頭（解鎖新零件）、在自己的巢按 <kbd>E</kbd> 回到編輯器。</li><li>島上有 7 種生物：飛翼鳥、劈角獸、硬甲龜、光斑蛙、巨爪蟹、長腿鹿、毒刺蜥蜴；還有 6 種植物：發光菇、尖刺仙人掌果、硬殼堅果、彈跳莓、海草葉、雲絮花。打倒生物後按 <kbd>E</kbd> 吃掉（草食動物也能吸收 DNA），或吃植物，就會越來越像牠們：長出翅膀、尖角、硬甲、巨爪、葉子……能力鍵：<kbd>Q</kbd> 衝撞、<kbd>Z</kbd> 吐毒、<kbd>X</kbd> 閃光。</li><li>💧 島上有水塘，在水邊按 <kbd>E</kbd> 喝水；裝「🥤吸管嘴」的生物靠喝水和吸植物汁液過活。<kbd>R</kbd> 吼叫嚇跑比你弱的生物，<kbd>M</kbd> 地圖。打倒的生物過一陣子還會再出現。</li><li>☠️ <b>兇猛生物</b>：<b>霸王顎龍</b>（超強咬力，吃牠的肉得到「巨顎獠牙」並解鎖巨顎嘴）、<b>雷吼熊</b>（吼聲會震傷你，吃牠得到「雷鳴喉囊」讓你的吼叫變超強）。牠們血很多、會追你，打不過就快逃！</li><li>跟 4 種生物交朋友或打敗牠們，就能進入部落階段。</li></ul>
- <h3>🛖 第四階段：部落</h3><ul><li><kbd>G</kbd> 派族人採集果子、<kbd>R</kbd> 花食物招募族人、<kbd>T</kbd> 用食物馴服野生動物。</li><li>走到別的部落旁：<kbd>1</kbd> 送禮、<kbd>2</kbd> 表演、<kbd>3</kbd> 突襲。讓所有部落變成盟友或被你征服就贏了！</li></ul>
+ <h3>🌍 星球</h3><ul><li>細胞階段在一顆原始海洋星球上！按 <kbd>P</kbd> 或滾輪縮小，可以看到整顆星球。</li><li>🍽️ <b>第一口食物決定你的基本型態</b>：吃藻類→🌿草食型、吃肉→🥩掠食型、喝清泉→🥤吸管濾食型，會一直遺傳下去。</li></ul>
+ <h3>🦎 第二階段：生物（沒有編輯器了！）</h3><ul><li>你的生物會<b>長得越來越像你吃過的生物</b>：DNA 決定外表和能力。回到巢穴按 <kbd>E</kbd> 產卵，下一代會繼承所有吸收的基因，變得更強，外形也更像你吃最多的生物。</li><li>🤝 交朋友：<kbd>C</kbd> 呼喚、<kbd>G</kbd> 餵食（花飽足），友好到 100 就成為夥伴：頭上有💚、腳下有綠圈，會跟著你、一起打敵人和兇猛生物。</li></ul>
+ <h3>🦎 生物階段操作</h3><ul><li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走路，<kbd>空白鍵</kbd> 跳（有翅膀可以滑翔），按住滑鼠拖曳轉鏡頭，滾輪縮放。</li><li>靠近其他生物：按 <kbd>1</kbd> 唱歌、<kbd>2</kbd> 跳舞、<kbd>3</kbd> 擺姿勢，照牠想看的順序表演就能交朋友；按 <kbd>F</kbd> 攻擊。</li><li><kbd>E</kbd> 吃果子或肉、撿骨頭（解鎖新零件）、在自己的巢按 <kbd>E</kbd> 回到編輯器。</li><li>島上有 7 種生物：飛翼鳥、劈角獸、硬甲龜、光斑蛙、巨爪蟹、長腿鹿、毒刺蜥蜴；還有 6 種植物：發光菇、尖刺仙人掌果、硬殼堅果、彈跳莓、海草葉、雲絮花。打倒生物後按 <kbd>E</kbd> 吃掉（草食動物也能吸收 DNA），或吃植物，就會越來越像牠們：長出翅膀、尖角、硬甲、巨爪、葉子……能力鍵：<kbd>Q</kbd> 衝撞、<kbd>Z</kbd> 吐毒、<kbd>X</kbd> 閃光。</li><li>💧 島上有水塘，在水邊按 <kbd>E</kbd> 喝水；裝「🥤吸管嘴」的生物靠喝水和吸植物汁液過活。<kbd>R</kbd> 吼叫嚇跑比你弱的生物，<kbd>M</kbd> 地圖。打倒的生物過一陣子還會再出現。</li><li>☠️ <b>兇猛生物</b>：<b>霸王顎龍</b>（超強咬力，吃牠的肉得到「巨顎獠牙」並解鎖巨顎嘴）、<b>雷吼熊</b>（吼聲會震傷你，吃牠得到「雷鳴喉囊」讓你的吼叫變超強）。牠們血很多、會追你，打不過就快逃！</li><li>跟 4 種生物交朋友或打敗牠們，就能進入部落階段。</li></ul>
+ <h3>🛖 第三階段：部落</h3><ul><li><kbd>G</kbd> 派族人採集果子、<kbd>R</kbd> 花食物招募族人、<kbd>T</kbd> 用食物馴服野生動物。</li><li>走到別的部落旁：<kbd>1</kbd> 送禮、<kbd>2</kbd> 表演、<kbd>3</kbd> 突襲。讓所有部落變成盟友或被你征服就贏了！</li></ul>
+ <h3>⛵ 第四階段：航海時代</h3><ul><li>部落統一後造一艘船（選船身、帆色、船頭）。<kbd>W</kbd>/<kbd>S</kbd> 前進後退、<kbd>A</kbd>/<kbd>D</kbd> 轉彎，<kbd>E</kbd> 登島探索，<kbd>F</kbd> 開砲，<kbd>C</kbd> 呼喚、<kbd>G</kbd> 餵食鯨魚和海豚讓牠們成為夥伴。靠岸時 <kbd>1</kbd> 送禮、<kbd>2</kbd> 交易，和部落結盟會多一艘船。發現 5 座島並結盟 1 個部落就能出征。</li></ul><h3>⚔️ 最終章：海上大決戰</h3><ul><li>先擊沉 6 艘黑帆戰艦，接著深淵巨海獸「利維坦」會浮出海面！看到紅圈快躲開觸手，<kbd>F</kbd>/<kbd>空白鍵</kbd> 開砲。打倒牠就通關！</li></ul>
  <button class="mb" id="btnHelpBack">知道了！</button>
 </div></div>
 <div id="diet" class="overlay hide"><div class="card" style="text-align:center">
@@ -184,8 +193,8 @@ const TEST=Q.get('stage');
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const SAVE_KEY='evoJourney_v1';
-const STAGES=['cell','editor','creature','tribe'];
-const STNAME={cell:'第一階段：細胞',editor:'第二階段：生物編輯器',creature:'第三階段：生物',tribe:'第四階段：部落'};
+const STAGES=['cell','creature','tribe','sail','battle'];
+const STNAME={cell:'第一階段：星球上的細胞',creature:'第二階段：生物',tribe:'第三階段：部落',sail:'第四階段：航海時代',battle:'最終章：海上大決戰'};
 
 // ---------- parts ----------
 const PDEF={
@@ -237,7 +246,7 @@ function rnd2(r,a,b){return a+r()*(b-a)}
 
 // ---------- save ----------
 let S=null;
-function newSave(){return{v:1,stage:'cell',dna:0,diet:null,growth:0,cellUnl:{},cellOn:{},creature:null,unlocked:{leg:1,eye:1,mouthH:1,mouthC:1},seed:Math.floor(Math.random()*1e9),done:{},cr:null,tr:null,edReturn:'creature'}}
+function newSave(){return{v:1,stage:'cell',dna:0,diet:null,growth:0,cellUnl:{},cellOn:{},creature:null,unlocked:{leg:1,eye:1,mouthH:1,mouthC:1},seed:Math.floor(Math.random()*1e9),done:{},cr:null,tr:null,edReturn:'creature',form:null,gen:1,sail:null}}
 function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(s&&s.v===1)return s}catch(e){}return null}
 function save(){if(TEST||!S)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
 
@@ -308,7 +317,7 @@ function animalCall(k,v){if(!AU.ctx||v<=.03)return;const t=AU.ctx.currentTime;v=
  else{tone(rnd(500,1100),.08,{v:.05*v,to:rnd(1200,1800)})}}
 // procedural music
 const MUS={next:0,step:0,key:'menu',motifs:{}};
-const MCFG={menu:{bpm:84,root:57,sc:[0,2,4,7,9],ch:[0,9,5,7],inst:'bell'},cell:{bpm:66,root:50,sc:[0,3,5,7,10],ch:[0,8,5,3],inst:'bubble'},editor:{bpm:112,root:60,sc:[0,2,4,7,9],ch:[0,5,9,7],inst:'marimba'},creature:{bpm:98,root:55,sc:[0,2,4,7,9],ch:[0,9,5,7],inst:'pluck'},tribe:{bpm:104,root:52,sc:[0,3,5,7,10],ch:[0,8,10,7],inst:'flute'}};
+const MCFG={menu:{bpm:84,root:57,sc:[0,2,4,7,9],ch:[0,9,5,7],inst:'bell'},cell:{bpm:66,root:50,sc:[0,3,5,7,10],ch:[0,8,5,3],inst:'bubble'},editor:{bpm:112,root:60,sc:[0,2,4,7,9],ch:[0,5,9,7],inst:'marimba'},creature:{bpm:98,root:55,sc:[0,2,4,7,9],ch:[0,9,5,7],inst:'pluck'},tribe:{bpm:104,root:52,sc:[0,3,5,7,10],ch:[0,8,10,7],inst:'flute'},sail:{bpm:92,root:57,sc:[0,2,4,5,7,9],ch:[0,5,7,9],inst:'flute'},battle:{bpm:132,root:50,sc:[0,2,3,7,8],ch:[0,8,5,7],inst:'pluck'}};
 function motif(key,k){const id=key+k;if(MUS.motifs[id])return MUS.motifs[id];const r=mulberry(key.length*97+k*13+7);const m=[];let n=Math.floor(r()*5);for(let i=0;i<16;i++){if(r()<(i%4===0?.85:.4)){n=clamp(n+Math.floor(r()*5)-2,0,8);m.push(n)}else m.push(-1)}return MUS.motifs[id]=m}
 function musicTick(){const c=AU.ctx;if(!c||AU.muted)return;const cf=MCFG[MUS.key]||MCFG.menu;const spb=60/cf.bpm/2;if(MUS.next<c.currentTime-.5)MUS.next=c.currentTime+.05;
  while(MUS.next<c.currentTime+.25){const t=MUS.next,st=MUS.step%16,bar=Math.floor(MUS.step/16)%4,root=cf.root+cf.ch[bar],B=AU.mus;
@@ -326,6 +335,15 @@ function musicTick(){const c=AU.ctx;if(!c||AU.muted)return;const cf=MCFG[MUS.key
   if(MUS.key==='cell'&&Math.random()<.12)tone(rnd(400,900),.1,{v:.04,t,to:rnd(1000,1800),bus:B});
   MUS.next+=spb;MUS.step++}}
 function setMusic(k){if(MUS.key!==k){MUS.key=k;MUS.step=0}}
+
+// ---------- automatic creature (grows to look like what it ate) ----------
+function autoCreature(){const old=S.creature;const form=S.form||S.diet||'herb';const fl=(typeof cellDietFlags==='function'&&S.form)?cellDietFlags():{};let diet=form==='water'?'water':form;if(fl.plant&&fl.meat)diet='omni';
+ const d=defaultCreature(diet==='water'?'herb':diet);if(old&&old.name)d.name=old.name;else{const r=mulberry(S.seed+1);d.name=SYL[Math.floor(r()*SYL.length)]+SYL[Math.floor(r()*SYL.length)]+SUF[Math.floor(r()*SUF.length)]}
+ d.parts[0].t=diet==='water'?'mouthS':diet==='carn'?'mouthC':diet==='omni'?'mouthO':'mouthH';
+ const cp=typeof dnaPcts==='function'?dnaPcts('cell'):{};const c=new THREE.Color('#4fc3ff');Object.keys(cp).filter(k=>k!=='self'&&CSRC[k]).sort((a,b)=>cp[a]-cp[b]).forEach(k=>c.lerp(new THREE.Color(CSRC[k].col),Math.min(.7,cp[k]*1.2)));d.color='#'+c.getHexString();
+ const g=S.gen||1;const kp=typeof dnaPcts==='function'&&S.dnaK?dnaPcts('creature'):{};const top=Object.keys(kp).filter(k=>KSPEC[k]).sort((a,b)=>kp[b]-kp[a])[0];
+ if(top&&g>1&&kp[top]>=.15){const sc=kspecCreature(top);d.spine=sc.spine.map(q=>({x:q.x,y:q.y,r:q.r*1.05}));d.legMul=sc.legMul;d.parts=[d.parts[0],{t:'eye',s:0,a:.75}].concat(sc.parts.filter(q=>['leg','arm','wing','antenna'].includes(q.t)));d.pattern=sc.pattern||d.pattern;d.color2=sc.color2||d.color2}
+ const k=1+Math.min(.35,(g-1)*.07);d.spine.forEach(q=>{q.r*=k});return d}
 // ---------- DNA SYSTEM: eat creatures & plants -> become like them ----------
 const CSRC={self:{n:'原本的自己',ic:'🔵',col:'#4fc3ff'},
  grazer:{n:'綠泡藻蟲',ic:'🟢',col:'#8ee06a',tr:'regen',hue:105},
@@ -507,7 +525,8 @@ function cellUpdate(dt){const p=CL.p;CL.t+=dt;p.r=lerp(p.r,cellR(),dt*2);
  // hunger & springs
  p.food=Math.max(0,p.food-dt*.8);if(p.food<=0){p.hp-=dt*3;if(p.hp<=0)hurtCell(0,true)}
  CL.inSpring=null;for(const sp of CL.springs){sp.ph+=dt;if(Math.hypot(sp.x-p.x,sp.y-p.y)<sp.r){CL.inSpring=sp;break}}
- if(CL.inSpring&&DF.water){p.food=Math.min(100,p.food+dt*22);S.growth=Math.min(100,S.growth+dt*.5);p.hp=Math.min(100,p.hp+dt*3);CL.drinkT=(CL.drinkT||0)-dt;if(CL.drinkT<=0){CL.drinkT=.9;sfx.drink();if(Math.random()<.35){addDNA(1);fxText(p.x,p.y-p.r,'💧+1🧬','#9ee8ff')}}}
+ if(CL.inSpring&&!S.form)setForm('water');
+ if(CL.inSpring&&cellDietFlags().water){p.food=Math.min(100,p.food+dt*22);S.growth=Math.min(100,S.growth+dt*.5);p.hp=Math.min(100,p.hp+dt*3);CL.drinkT=(CL.drinkT||0)-dt;if(CL.drinkT<=0){CL.drinkT=.9;sfx.drink();if(Math.random()<.35){addDNA(1);fxText(p.x,p.y-p.r,'💧+1🧬','#9ee8ff')}}}
  else if(CL.inSpring&&!CL.springTold){CL.springTold=1;toast('💧 這是清泉！裝上「吸管嘴」就能喝水填飽肚子')}
  // poison trail
  CL.clouds=CL.clouds||[];if(T('poison')>=2||cpCount('poison')){p.pz=(p.pz||0)-dt;if(p.pz<=0&&Math.hypot(p.vx,p.vy)>20){p.pz=.35;CL.clouds.push({x:p.x-Math.cos(p.ang)*p.r,y:p.y-Math.sin(p.ang)*p.r,r:p.r*.7,life:3,own:'p'})}}
@@ -515,7 +534,7 @@ function cellUpdate(dt){const p=CL.p;CL.t+=dt;p.r=lerp(p.r,cellR(),dt*2);
   if(c.own==='n'){if(Math.hypot(c.x-p.x,c.y-p.y)<c.r+p.r*.5)hurtCell(dt*9,true)}else for(const n of CL.npcs)if(n.kind!=='poison'&&Math.hypot(c.x-n.x,c.y-n.y)<c.r+n.r*.5)n.hp-=dt*(T('poison')>=3?30:15)}
  // foods
  for(let i=CL.foods.length-1;i>=0;i--){const f=CL.foods[i];f.x+=f.vx*dt;f.y+=f.vy*dt;f.ph+=dt;
-  const d=Math.hypot(f.x-p.x,f.y-p.y);if(d<p.r+f.r){const plant=f.type!=='meat'&&f.type!=='orb';const ok=f.type==='orb'||(plant?DF.plant:DF.meat);if(ok){CL.foods.splice(i,1);eatCell(f);continue}}
+  const d=Math.hypot(f.x-p.x,f.y-p.y);if(d<p.r+f.r){const plant=f.type!=='meat'&&f.type!=='orb';const ok=f.type==='orb'||(plant?DF.plant:DF.meat);if(ok){CL.foods.splice(i,1);eatCell(f);if(!S.form&&f.type!=='orb')setForm(plant?'herb':'carn');continue}}
   if(d>2600){CL.foods.splice(i,1)}}
  while(CL.foods.length<420)spawnFood();
  // picks
@@ -553,13 +572,14 @@ function cellUpdate(dt){const p=CL.p;CL.t+=dt;p.r=lerp(p.r,cellR(),dt*2);
   if(K!=='devour'&&(d>2400||n.r<p.r*.22)){CL.npcs.splice(i,1)}}
  while(CL.npcs.filter(n=>n.kind!=='devour').length<30)spawnNpc(false);
  for(let i=CL.fx.length-1;i>=0;i--){const f=CL.fx[i];f.life-=dt;f.x+=(f.vx||0)*dt;f.y+=(f.vy||0)*dt;if(f.life<=0)CL.fx.splice(i,1)}
- const zt=clamp(2.5*Math.pow(16/p.r,.55),.7,2.6)*(1-.07*Math.min(3,cpCount('eye')))*(1-L('eye')*.5)*Math.min(innerWidth,innerHeight)/800;
- CL.cam.z=lerp(CL.cam.z,zt,dt*1.5);CL.cam.x=lerp(CL.cam.x,p.x,dt*5);CL.cam.y=lerp(CL.cam.y,p.y,dt*5);
- CL.hudT=(CL.hudT||0)-dt;if(CL.hudT<=0){CL.hudT=.2;setBars(bar('❤️ 生命',p.hp,100,'linear-gradient(90deg,#ff5e7e,#ff9e9e)')+bar('🍽️ 飽足',p.food,100,'linear-gradient(90deg,#ffb347,#ffe066)')+bar('🌱 成長',S.growth,100,'linear-gradient(90deg,#3fd18b,#9df07a)')+`<div id="statbox">能吃：${cellDiet()}${(T('shock')>=2||cpCount('shock'))?` · ⚡Q 電擊${p.qcd>0?' ⏳':' ✅'}`:''}<br>F 改造 · R 吼叫 · M 地圖</div>`+dnaPanel('cell'))}
+ const zt0=clamp(2.5*Math.pow(16/p.r,.55),.7,2.6)*(1-.07*Math.min(3,cpCount('eye')))*(1-L('eye')*.5)*Math.min(innerWidth,innerHeight)/800;
+ const zP=Math.min(innerWidth,innerHeight)*.37/(CL.R*1.32);CL.zm=CL.zm??1;CL.zmT=CL.zmT??1;CL.zm=lerp(CL.zm,CL.zmT,Math.min(1,dt*3));const zt=Math.max(zP,zt0*CL.zm);CL.pv=clamp(Math.log(zt0/zt)/Math.log(zt0/zP),0,1);
+ CL.cam.z=lerp(CL.cam.z,zt,Math.min(1,dt*4));CL.cam.x=lerp(CL.cam.x,p.x*(1-CL.pv),dt*5);CL.cam.y=lerp(CL.cam.y,p.y*(1-CL.pv),dt*5);
+ CL.hudT=(CL.hudT||0)-dt;if(CL.hudT<=0){CL.hudT=.2;setBars(bar('❤️ 生命',p.hp,100,'linear-gradient(90deg,#ff5e7e,#ff9e9e)')+bar('🍽️ 飽足',p.food,100,'linear-gradient(90deg,#ffb347,#ffe066)')+bar('🌱 成長',S.growth,100,'linear-gradient(90deg,#3fd18b,#9df07a)')+`<div id="statbox">能吃：${cellDiet()}${(T('shock')>=2||cpCount('shock'))?` · ⚡Q 電擊${p.qcd>0?' ⏳':' ✅'}`:''}<br>F 改造 · R 吼叫 · M 地圖 · P/滾輪 看星球<br>型態：${S.form?FORMS[S.form].ic+FORMS[S.form].n:'❔ 還沒決定（第一口食物決定）'}</div>`+dnaPanel('cell'))}
  if(S.growth>=100&&!CL.done){CL.done=true;S.done.cell=1;save();sfx.win();toast('🎉 你的細胞長出了大腦，準備好上岸了！',4000);cellActions()}
- const near=CL.npcs.find(n=>n.kind==='devour'&&Math.hypot(n.x-p.x,n.y-p.y)<700);$('prompt').textContent=near?'⚠️ 巨口吞噬菌來了！快逃，或按 R 吼叫嚇牠':CL.inSpring&&DF.water?'💧 正在喝清泉的水……':CL.t<8?'吃不同的細胞和藻類，就會變得越來越像牠們！按 F 改造細胞':'';
+ const near=CL.npcs.find(n=>n.kind==='devour'&&Math.hypot(n.x-p.x,n.y-p.y)<700);$('prompt').textContent=near?'⚠️ 巨口吞噬菌來了！快逃，或按 R 吼叫嚇牠':CL.inSpring&&DF.water?'💧 正在喝清泉的水……':!S.form?'🍽️ 你的第一口食物會決定基本型態：🌿藻類→草食型　🥩肉塊→掠食型　💧清泉→吸管濾食型':CL.pv>.6?`🌍 這是你的原始海洋星球「${PLANETN()}」！按 P 或滾輪拉近`:CL.t<8?'吃不同的細胞和藻類，就會變得越來越像牠們！按 F 改造細胞':'';
 }
-function cellActions(){const a=[{t:'🧬 改造 F',f:openMod},{t:'📢 吼叫 R',f:cellRoar},{t:'🗺️ 地圖 M',f:toggleMap}];if(tierOf(trLv('cell','shock'))>=2||cpCount('shock'))a.push({t:'⚡ 電擊 Q',f:cellShock});if(CL.done)a.push({t:'🏝️ 上岸去！進入生物編輯器',cls:'big',f:()=>goStage('editor')});setActions(a)}
+function cellActions(){const a=[{t:'🧬 改造 F',f:openMod},{t:'📢 吼叫 R',f:cellRoar},{t:'🗺️ 地圖 M',f:toggleMap},{t:'🌍 星球 P',f:togglePlanet}];if(tierOf(trLv('cell','shock'))>=2||cpCount('shock'))a.push({t:'⚡ 電擊 Q',f:cellShock});if(CL.done)a.push({t:'🏝️ 爬上陸地！進化成生物',cls:'big',f:()=>{S.done.cell=1;save();goStage('creature')}});setActions(a)}
 function cellShock(){const p=CL.p;let t=tierOf(trLv('cell','shock'));if(cpCount('shock'))t=Math.max(t,2);if(t<2||p.qcd>0)return;p.qcd=t>=3?2.5:4;const R=p.r*(t>=3?5:3.5);CL.fx.push({x:p.x,y:p.y,ring:R,life:.45,c:'#fff27a'});sfx.bite();tone(900,.3,{type:'square',v:.12,to:200,lp:3000});for(const n of CL.npcs)if(Math.hypot(n.x-p.x,n.y-p.y)<R+n.r){n.hp-=t>=3?50:30;fxBurst(n.x,n.y,'#fff27a',5)}}
 function angDiff(a,b){let d=a-b;while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;return d}
 function eatCell(f){const type=f.type;let g=1.3,dn=1;if(type==='meat'){g=2.6;dn=2;if(f.sp)gainDNA('cell',f.sp,2.5)}else if(type==='orb'){g=.5;dn=1;gainDNA('cell',f.sp,4);fxText(CL.p.x,CL.p.y-CL.p.r,`${CSRC[f.sp].ic}+4`,CSRC[f.sp].col)}else if(type!=='plant'){g=1.6;gainDNA('cell',type,2.5);if(Math.random()<.4)fxText(CL.p.x,CL.p.y-CL.p.r,`${CSRC[type].ic}+2.5`,CSRC[type].col)}
@@ -594,16 +614,27 @@ function drawBlob(x,y,r,ang,t,o){ctx.save();ctx.translate(x,y);
   if(o.angry){ctx.strokeStyle='#14142a';ctx.lineWidth=Math.max(1.5,r*.07);ctx.beginPath();ctx.moveTo(px-es*s*1.1,py-es*1.5);ctx.lineTo(px+es*s*.6,py-es*.95);ctx.stroke()}}
  ctx.restore()}
 function cellDraw(){const W=Math.round(innerWidth*devicePixelRatio),H=Math.round(innerHeight*devicePixelRatio);if(c2.width!==W||c2.height!==H){c2.width=W;c2.height=H}const dpr=devicePixelRatio;ctx.setTransform(dpr,0,0,dpr,0,0);const w=innerWidth,h=innerHeight,cam=CL.cam,t=CL.t;
- const g=ctx.createRadialGradient(w/2,h*.35,50,w/2,h/2,Math.max(w,h)*.8);g.addColorStop(0,'#2a9db5');g.addColorStop(.6,'#126277');g.addColorStop(1,'#063447');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='#040816';ctx.fillRect(0,0,w,h);if(!CL.stars){CL.stars=Array.from({length:260},()=>({x:Math.random(),y:Math.random(),s:Math.random()*1.8+.3,p:Math.random()*6}))}for(const st of CL.stars){ctx.fillStyle=`rgba(255,255,255,${.4+.4*Math.sin(t*2+st.p)})`;ctx.fillRect(((st.x*w-cam.x*.02)%w+w)%w,((st.y*h-cam.y*.02)%h+h)%h,st.s,st.s)}
+ ctx.save();ctx.translate(w/2,h/2);ctx.scale(cam.z,cam.z);ctx.translate(-cam.x,-cam.y);const R=CL.R;
+ {const mx=R*2.1,my=-R*1.3;const mg=ctx.createRadialGradient(mx-R*.06,my-R*.06,R*.02,mx,my,R*.2);mg.addColorStop(0,'#f4f0e0');mg.addColorStop(1,'#8a8678');ctx.fillStyle=mg;ctx.beginPath();ctx.arc(mx,my,R*.2,0,6.283);ctx.fill()}
+ const atm=ctx.createRadialGradient(0,0,R*1.1,0,0,R*1.42);atm.addColorStop(0,'rgba(120,210,255,.55)');atm.addColorStop(1,'rgba(120,210,255,0)');ctx.fillStyle=atm;ctx.beginPath();ctx.arc(0,0,R*1.42,0,6.283);ctx.fill();
+ if(!CL.coast){CL.coast=[];const cr=mulberry(S.seed+9);for(let i=0;i<=96;i++){const a=i/96*6.283;CL.coast.push(a)}CL.cn=Array.from({length:6},()=>[cr()*6.28,cr()*.08+.04,Math.floor(cr()*3)+2])}
+ const coastR=a=>R*(1.06+CL.cn.reduce((s,[ph,amp,f])=>s+Math.sin(a*f+ph)*amp,0)*.6);
+ ctx.fillStyle='#1d5f8a';ctx.beginPath();ctx.arc(0,0,R*1.3,0,6.283);ctx.fill();
+ ctx.fillStyle='#d9c27a';ctx.beginPath();CL.coast.forEach((a,i)=>{const r=coastR(a)+R*.03;i?ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r):ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r)});ctx.fill();
+ ctx.fillStyle='#4e9a48';ctx.beginPath();CL.coast.forEach((a,i)=>{const r=coastR(a)+R*.09+Math.sin(a*7)*R*.03;i?ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r):ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r)});ctx.arc(0,0,R*1.3,0,6.283,true);ctx.fill('evenodd');
+ ctx.fillStyle='#7a6a4a';for(let i=0;i<8;i++){const a=i*.83+1,r=R*1.2;ctx.beginPath();ctx.moveTo(Math.cos(a)*r-40,Math.sin(a)*r+30);ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r-60);ctx.lineTo(Math.cos(a)*r+40,Math.sin(a)*r+30);ctx.fill();if(i%3===0){ctx.fillStyle='rgba(255,120,40,.8)';ctx.beginPath();ctx.arc(Math.cos(a)*r,Math.sin(a)*r-60,10+Math.sin(t*4+i)*4,0,6.283);ctx.fill();ctx.fillStyle='#7a6a4a'}}
+ const og=ctx.createRadialGradient(-R*.3,-R*.3,R*.1,0,0,R*1.05);og.addColorStop(0,'#2fb0c8');og.addColorStop(.6,'#16758c');og.addColorStop(1,'#0c4d63');ctx.fillStyle=og;ctx.beginPath();CL.coast.forEach((a,i)=>{const r=coastR(a)-R*.06;i?ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r):ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r)});ctx.fill();
+ ctx.beginPath();ctx.arc(0,0,R+30,0,6.283);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clip();
  // background silhouettes (parallax)
  for(const b of CL.bg){const x=w/2+(b.x-cam.x*b.d)*.5,y=h/2+(b.y-cam.y*b.d)*.5;ctx.fillStyle=`hsla(${b.h},50%,70%,.07)`;ctx.beginPath();ctx.ellipse(x+Math.sin(t*.3+b.ph)*20,y,b.r,b.r*.7,t*.05+b.ph,0,6.283);ctx.fill()}
  // caustics
  ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(180,255,255,.045)';ctx.lineWidth=18;for(let i=0;i<7;i++){ctx.beginPath();for(let x=0;x<=w;x+=40){const y=(i/7)*h+Math.sin(x*.01+t*.6+i)*30-((cam.y*.3)%(h/7));x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}ctx.globalCompositeOperation='source-over';
  // specks
  ctx.fillStyle='rgba(220,255,255,.25)';for(let i=0;i<70;i++){const sx=((i*137.5-cam.x*.6)%w+w)%w,sy=((i*91.3-cam.y*.6+Math.sin(t+i)*6)%h+h)%h;ctx.fillRect(sx,sy,1.6,1.6)}
+ ctx.restore();
  ctx.save();ctx.translate(w/2,h/2);ctx.scale(cam.z,cam.z);ctx.translate(-cam.x,-cam.y);
- // pool edge
- ctx.strokeStyle='rgba(10,40,50,.6)';ctx.lineWidth=80;ctx.beginPath();ctx.arc(0,0,CL.R+40,0,6.283);ctx.stroke();ctx.strokeStyle='rgba(160,240,220,.15)';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,CL.R,0,6.283);ctx.stroke();
+ ctx.strokeStyle='rgba(160,240,220,.25)';ctx.lineWidth=4/cam.z;ctx.setLineDash([12/cam.z,10/cam.z]);ctx.beginPath();ctx.arc(0,0,CL.R,0,6.283);ctx.stroke();ctx.setLineDash([]);
  const vw=w/cam.z/2+60,vh=h/cam.z/2+60,vis=(x,y)=>Math.abs(x-cam.x)<vw&&Math.abs(y-cam.y)<vh;
  for(const sp of CL.springs||[]){if(!vis(sp.x,sp.y)&&Math.hypot(sp.x-cam.x,sp.y-cam.y)>vw+sp.r)continue;const g2=ctx.createRadialGradient(sp.x,sp.y,sp.r*.1,sp.x,sp.y,sp.r);g2.addColorStop(0,'rgba(200,250,255,.55)');g2.addColorStop(.7,'rgba(120,220,255,.25)');g2.addColorStop(1,'rgba(120,220,255,0)');ctx.fillStyle=g2;ctx.beginPath();ctx.arc(sp.x,sp.y,sp.r,0,6.283);ctx.fill();ctx.strokeStyle='rgba(220,255,255,.5)';ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();ctx.arc(sp.x,sp.y,sp.r*.95,0,6.283);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(255,255,255,.7)';for(let k=0;k<6;k++){const u=((sp.ph*.4+k/6)%1);ctx.beginPath();ctx.arc(sp.x+Math.sin(k*2.3+sp.ph)*sp.r*.4,sp.y+sp.r*.5-u*sp.r,2+k%3,0,6.283);ctx.fill()}ctx.fillStyle='rgba(255,255,255,.8)';ctx.font=`${Math.max(12,14/cam.z)}px sans-serif`;ctx.textAlign='center';ctx.fillText('💧清泉',sp.x,sp.y+4)}
  for(const c of CL.clouds||[]){if(!vis(c.x,c.y))continue;ctx.fillStyle=c.own==='p'?`rgba(170,255,90,${.18*Math.min(1,c.life)})`:`rgba(255,110,220,${.2*Math.min(1,c.life)})`;ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,6.283);ctx.fill()}
@@ -620,7 +651,11 @@ function cellDraw(){const W=Math.round(innerWidth*devicePixelRatio),H=Math.round
   drawBlob(p.x,p.y,p.r,p.ang,t,Object.assign(cellLook(lk),{ph:0,fill:`hsl(${H},${Sa}%,62%)`,inner:`hsl(${H},${Sa}%,86%)`,edge:`hsl(${H},${Sa}%,30%)`,parts:cellParts(),speed:Math.hypot(p.vx,p.vy)/150}))}
  for(const f of CL.fx)if(f.ring){ctx.globalAlpha=clamp(f.life*2.5,0,1);ctx.strokeStyle=f.c;ctx.lineWidth=4;ctx.beginPath();ctx.arc(f.x,f.y,f.ring*(1-f.life),0,6.283);ctx.stroke();ctx.globalAlpha=1}
  for(const f of CL.fx){if(f.ring)continue;ctx.globalAlpha=clamp(f.life*2,0,1);if(f.text){ctx.fillStyle=f.c;ctx.font=`bold ${16/cam.z+6}px sans-serif`;ctx.textAlign='center';ctx.fillText(f.text,f.x,f.y)}else{ctx.fillStyle=f.c;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill()}}ctx.globalAlpha=1;
+ if(CL.pv>.03){const R=CL.R*1.32,a=CL.pv;const sh=ctx.createLinearGradient(-R,-R,R,R);sh.addColorStop(0,'rgba(0,0,20,0)');sh.addColorStop(.62,'rgba(0,0,20,0)');sh.addColorStop(1,`rgba(0,0,25,${.6*a})`);ctx.fillStyle=sh;ctx.beginPath();ctx.arc(0,0,R,0,6.283);ctx.fill();
+  ctx.globalAlpha=a;ctx.strokeStyle='#ffe27a';ctx.lineWidth=3/cam.z;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(p.r*1.6,16/cam.z),0,6.283);ctx.stroke();ctx.fillStyle='#ffe27a';ctx.font=`bold ${15/cam.z}px sans-serif`;ctx.textAlign='center';ctx.fillText('你在這裡',p.x,p.y-Math.max(p.r*1.6,16/cam.z)-6/cam.z);
+  ctx.globalAlpha=1}
  ctx.restore()}
+function PLANETN(){const a=['蓋亞','藍珠','潮汐','碧波','奧瑟'],b=['星','行星','之星'];return a[S.seed%5]+b[S.seed%3]}
 
 const PRE_PART={flag:1,straw:1,spike:1,jaw:1,bigjaw:1,claw:1,fin:1};
 function drawCellPart(k,a,r,t,edge){ctx.save();ctx.rotate(a);ctx.lineCap='round';
@@ -657,8 +692,8 @@ let PAUSED=false;
 function cellParts(){if(!S.cellParts){S.cellParts=[];const def={filter:0,jaw:0,flag:Math.PI,spike:0,eye:.7};for(const k in (S.cellOn||{}))if(S.cellOn[k]&&CPART[k])S.cellParts.push({t:k,a:def[k]??0})}return S.cellParts}
 function syncCellOn(){S.cellOn={};for(const p of cellParts())S.cellOn[p.t]=(S.cellOn[p.t]||0)+1}
 function cpCount(t){return cellParts().filter(p=>p.t===t).length}
-function cellDietFlags(){return{plant:cpCount('filter')>0,meat:cpCount('jaw')+cpCount('bigjaw')>0,water:cpCount('straw')>0}}
-function cellDiet(){const f=cellDietFlags();const n=[f.plant&&'🌿藻類',f.meat&&'🥩肉',f.water&&'💧清泉水'].filter(Boolean);return n.length?n.join('、'):'❓沒有嘴（按 F 裝嘴巴）'}
+function cellDietFlags(){if(!S.form)return{plant:true,meat:true,water:true};return{plant:cpCount('filter')>0,meat:cpCount('jaw')+cpCount('bigjaw')>0,water:cpCount('straw')>0}}
+function cellDiet(){if(!S.form)return'❔ 什麼都可以試試看';const f=cellDietFlags();const n=[f.plant&&'🌿藻類',f.meat&&'🥩肉',f.water&&'💧清泉水'].filter(Boolean);return n.length?n.join('、'):'❓沒有嘴（按 F 裝嘴巴）'}
 function unlockHint(k){const c=CPART[k],h=[];if(c.from)h.push('咬傷或打倒「'+c.from.map(f=>CSRC[f].n).join('」或「')+'」');if(c.grow)h.push('成長到 '+c.grow+'%');if(c.buy)h.push('花 '+c.buy+'🧬');return h.join('，或')}
 function cellUnlock(k,why){if(!CPART[k]||S.cellUnl[k])return false;S.cellUnl[k]=1;sfx.unlock();toast(`🔓 解鎖新零件「${CPART[k].ic}${CPART[k].n}」${why?'（'+why+'）':''}！按 F 裝上`,4200);save();if(MOD.open)renderMod();return true}
 function unlockFromKind(kind,how){for(const k in CPART){const c=CPART[k];if(c.from&&c.from.includes(kind))cellUnlock(k,`${how}${CSRC[kind].n}`)}}
@@ -694,9 +729,15 @@ function modDraw(dt){const cv=$('modc'),g=cv.getContext('2d');MOD.t=(MOD.t||0)+d
  ctx=old;
  const P=cellParts();g.font='18px sans-serif';g.textBaseline='middle';P.forEach((q,i)=>{const[px,py]=modPartPos(q);const out=MOD.drag&&MOD.drag.i===i&&MOD.drag.out;g.fillStyle=out?'rgba(255,80,100,.85)':'rgba(0,0,0,.45)';g.beginPath();g.arc(px,py,13,0,6.283);g.fill();g.fillStyle='#fff';g.fillText(CPART[q.t].ic,px,py+1)});g.textBaseline='alphabetic'}
 function modSetup(){const cv=$('modc');cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);modDown(e)});cv.addEventListener('pointermove',modMove);cv.addEventListener('pointerup',modUp);cv.addEventListener('pointerleave',()=>{MOD.inside=false});cv.addEventListener('contextmenu',e=>e.preventDefault());$('modClose').onclick=closeMod;$('modSingle').onclick=toggleSingle}
+
+// ---------- base form (first food) & planet zoom ----------
+const FORMS={herb:{n:'草食型',ic:'🌿',mouth:'filter',d:'你第一口吃了藻類！以後會長成溫和的草食生物，擅長交朋友和吃植物。',col:'#7be36a'},carn:{n:'掠食型',ic:'🥩',mouth:'jaw',d:'你第一口吃了肉！以後會長成兇猛的掠食者，咬力更強，可以獵捕其他生物。',col:'#ff7a6a'},water:{n:'吸管濾食型',ic:'🥤',mouth:'straw',d:'你第一口喝了清泉的水！以後會長出吸管嘴，靠喝水和吸汁液過活，還能在水邊恢復體力。',col:'#7fdcff'}};
+function setForm(f){if(S.form)return;S.form=f;S.diet=f;const k=FORMS[f].mouth;S.cellUnl[k]=1;const P=cellParts();if(!P.some(q=>q.t===k))P.unshift({t:k,a:0});syncCellOn();save();sfx.unlock();setTimeout(()=>sfx.win(),350);
+ const o=$('formov');o.innerHTML=`<div class="card fcard" style="border-color:${FORMS[f].col}"><div class="fic">${FORMS[f].ic}</div><h2>基本型態決定了！</h2><h1 style="color:${FORMS[f].col}">你成為了「${FORMS[f].n}」</h1><p>${FORMS[f].d}</p><p style="color:#9cd;font-size:13px">已自動長出「${CPART[k].ic}${CPART[k].n}」。之後還是可以按 F 加裝其他嘴巴。這個型態會遺傳給之後的每一代！</p><button class="mb">太棒了！</button></div>`;o.classList.remove('hide');o.querySelector('button').onclick=()=>o.classList.add('hide');setTimeout(()=>o.classList.add('hide'),6000);if(typeof cellActions==='function')cellActions()}
+function togglePlanet(){CL.zmT=(CL.zmT??1)<.2?1:.001;sfx.whoosh()}
 // ---------- MINIMAP & BIG MAP (M) ----------
 const MAPS={big:false,t:0,isl:null,islSeed:null};
-function toggleMap(){if(!['cell','creature','tribe'].includes(STAGE))return;MAPS.big=!MAPS.big;$('bigmap').classList.toggle('hide',!MAPS.big);sfx.click();if(MAPS.big)mapRender($('bigc'),true)}
+function toggleMap(){if(!['cell','creature','tribe','sail','battle'].includes(STAGE))return;MAPS.big=!MAPS.big;$('bigmap').classList.toggle('hide',!MAPS.big);sfx.click();if(MAPS.big)mapRender($('bigc'),true)}
 function islandImg(){if(MAPS.isl&&MAPS.islSeed===S.seed+':'+(WD.ponds||[]).length)return MAPS.isl;const N=200,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),im=g.createImageData(N,N);const E=ISL*1.12;
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=(i/N*2-1)*E,z=(j/N*2-1)*E,h=terrainH(x,z),o=(j*N+i)*4;let c3=h<.15?[40,140,200]:h<.7?[236,214,150]:h>4.6?[150,150,138]:[100+h*4,180-h*8,85];o>=0&&(im.data[o]=c3[0],im.data[o+1]=c3[1],im.data[o+2]=c3[2],im.data[o+3]=255)}
  g.putImageData(im,0,0);MAPS.isl=c;MAPS.islSeed=S.seed+':'+(WD.ponds||[]).length;return c}
@@ -711,6 +752,13 @@ function mapRender(cv,big){const g=cv.getContext('2d'),W=cv.width,H=cv.height;g.
   for(const pk of CL.picks){const[x,y]=T(pk.x,pk.y);dot(x,y,4*k,'#ffe27a','#a07a00')}
   for(const n of CL.npcs){const[x,y]=T(n.x,n.y);if(n.kind==='devour')dot(x,y,Math.max(7*k,n.r*sc),'#ff2244','#fff');else dot(x,y,Math.max(2.5*k,n.r*sc),n.r>p.r*1.1?'#ff9a4a':'#d9a8ff')}
   const[px,py]=T(p.x,p.y);arrow(px,py,p.ang,big?11:8)}
+ else if(STAGE==='sail'||STAGE==='battle'){if(!SL.ship){g.restore();return}const pp=SL.ship.position;const E=STAGE==='battle'?140:SEA_R;let sc,ox,oy;if(big){sc=W/(E*2);ox=W/2-(STAGE==='battle'?pp.x*sc:0);oy=H/2-(STAGE==='battle'?pp.z*sc:0)}else{sc=W/160;ox=W/2-pp.x*sc;oy=H/2-pp.z*sc}const T=(x,z)=>[ox+x*sc,oy+z*sc];g.fillStyle=STAGE==='battle'?'#1d3f5a':'#2a8fc8';g.fillRect(0,0,W,H);
+  for(const I of SL.isl||[]){const[x,y]=T(I.x,I.z);dot(x,y,Math.max(5,I.r*sc),I.kind==='skull'?'#77706a':'#e8d38f','#5fb04a');if(big){g.fillStyle='#fff';g.font='12px sans-serif';g.textAlign='center';g.fillText(sailState().found[I.i]?I.name:'？',x,y-I.r*sc-4)}}
+  for(const c of SL.sea||[])if(!c.dead){const[x,y]=T(c.g.position.x,c.g.position.z);dot(x,y,c.kind==='whale'?5:3,c.follow?'#5dff8a':c.kind==='serpent'?'#ff2244':c.kind==='jelly'?'#ff8fd8':'#ffffff','#0008')}
+  for(const o of (SL.pir||[]).concat(BT.en&&STAGE==='battle'?BT.en:[]))if(!o.dead){const[x,y]=T(o.g.position.x,o.g.position.z);dot(x,y,5,'#111','#ff2244')}
+  for(const f of SL.fleet||[])if(!f.dead){const[x,y]=T(f.g.position.x,f.g.position.z);dot(x,y,4.5,'#5dff8a','#fff')}
+  if(STAGE==='battle'&&BT.boss&&BT.boss.hp>0){const[x,y]=T(BT.boss.g.position.x,BT.boss.g.position.z);dot(x,y,big?14:9,'#b06aff','#fff')}
+  arrow(...T(pp.x,pp.z),-SL.h,big?11:8)}
  else{const E=ISL*1.12,img=islandImg(),pl=STAGE==='creature'?CR.pl:TR.pl;if(!pl){g.restore();return}const pp=pl.position;let sc,ox,oy;if(big){sc=W/(E*2);ox=W/2;oy=H/2}else{sc=W/70;ox=W/2-pp.x*sc;oy=H/2-pp.z*sc}const T=(x,z)=>[ox+x*sc,oy+z*sc];
   g.fillStyle='#2a8fc8';g.fillRect(0,0,W,H);const[ix,iy]=T(-E,-E);g.imageSmoothingEnabled=true;g.drawImage(img,ix,iy,E*2*sc,E*2*sc);
   for(const q of WD.ponds||[]){const[x,y]=T(q.x,q.z);dot(x,y,Math.max(4*k,q.r*sc),'#3fb8f0','#fff')}
@@ -724,7 +772,7 @@ function mapRender(cv,big){const g=cv.getContext('2d'),W=cv.width,H=cv.height;g.
   else{const[hx,hy]=T(TR.home.x,TR.home.z);g.font=`${big?18:13}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('🏠',hx,hy);for(const R of TR.rivals||[]){const[x,y]=T(R.pos.x,R.pos.z);g.fillText('🛖',x,y)}for(const w of TR.wild||[]){const[x,y]=T(w.g.position.x,w.g.position.z);dot(x,y,big?4:3,'#fff','#0008')}for(const m of TR.mem||[]){const[x,y]=T(m.g.position.x,m.g.position.z);dot(x,y,big?3:2.5,'#ffe27a')}}
   const yaw=pl.rotation.y;arrow(...T(pp.x,pp.z),-yaw,big?11:8)}
  g.restore();if(!big){g.strokeStyle='#fff8';g.lineWidth=1;g.beginPath();g.moveTo(W/2,4);g.lineTo(W/2,14);g.stroke()}}
-function mapTick(dt){const on=['cell','creature','tribe'].includes(STAGE)&&!MOD.open;$('mini').classList.toggle('hide',!on);if(!on){if(MAPS.big){MAPS.big=false;$('bigmap').classList.add('hide')}return}MAPS.t-=dt;if(MAPS.t>0)return;MAPS.t=.15;mapRender($('mini'),false);if(MAPS.big)mapRender($('bigc'),true);
+function mapTick(dt){const on=['cell','creature','tribe','sail','battle'].includes(STAGE)&&!MOD.open;$('mini').classList.toggle('hide',!on);if(!on){if(MAPS.big){MAPS.big=false;$('bigmap').classList.add('hide')}return}MAPS.t-=dt;if(MAPS.t>0)return;MAPS.t=.15;mapRender($('mini'),false);if(MAPS.big)mapRender($('bigc'),true);
  const L=$('maplegend');if(MAPS.big&&!L._s){L._s=1;L.innerHTML='⬆️ 你　<span style="color:#ff2244">●</span> 兇猛生物　<span style="color:#ff9a4a">●</span> 危險/較大　<span style="color:#fff">●</span> 其他生物　<span style="color:#ff8fb0">●</span> 朋友　<span style="color:#8fe36a">●</span> 食物/植物　<span style="color:#7fdcff">●</span> 水源　🦴 骨頭　💀 兇猛巢穴　<span style="color:#ffe27a">●</span> 零件'}}
 // ---------- RENDERER (shared) ----------
 const renderer=new THREE.WebGLRenderer({canvas:$('c3d'),antialias:true,preserveDrawingBuffer:!!TEST});
@@ -870,11 +918,11 @@ function crSpState(){if(!S.cr.sp||S.cr.sp.length!==KKEYS.length){const old=S.cr.
 function crInit(){
  if(!S.cr)S.cr={bones:[],hp:100,hunger:80,pos:null};crSpState();dnaMap('creature');
  buildIsland();WD.parts=[];clearLabels();
- const st=statsOf(S.creature);CR.st=st;CR.diet=dietOf(S.creature);S.cr.hp=Math.min(S.cr.hp,80+st.atk*8);CR.wings=S.creature.parts.some(q=>q.t==="wing");CR.maxhp=80+st.atk*8;
+ const st=statsOf(S.creature);CR.st=st;CR.diet=dietOf(S.creature);S.cr.hp=Math.min(S.cr.hp,80+(st.atk+(S.gen||1)-1)*8+((S.gen||1)-1)*12);CR.wings=S.creature.parts.some(q=>q.t==="wing");st.atk+=(S.gen||1)-1;CR.maxhp=80+st.atk*8+((S.gen||1)-1)*12;
  // player
  const pl=buildCreature(morphed(S.creature));pl.scale.setScalar(PSCALE);CR.sig=morphSig();const home=WD.spots[0];const sp0=S.cr.pos||{x:home.x+3,z:home.z+3};pl.position.set(sp0.x,terrainH(sp0.x,sp0.z),sp0.z);scene.add(pl);CR.pl=pl;CR.vy=0;CR.onGround=true;CR.cd=0;CR.lastHit=0;CR.t=0;
  // home nest
- const hn=nestMesh(S.creature.color);hn.position.copy(home);scene.add(hn);CR.home=home;addLabel(`🏠 ${S.creature.name}的巢（E 編輯）`,()=>home.clone().setY(home.y+3.2));
+ const hn=nestMesh(S.creature.color);hn.position.copy(home);scene.add(hn);CR.home=home;addLabel(`🏠 ${S.creature.name}的巢（E 產卵）`,()=>home.clone().setY(home.y+3.2));
  CR.mates=[];for(let i=0;i<2;i++){const m=buildCreature(morphed(S.creature));m.scale.setScalar(PSCALE*.75);m.position.set(home.x+Math.cos(i*3)*1.2,home.y,home.z+Math.sin(i*3)*1.2);m.rotation.y=i*3;scene.add(m);CR.mates.push(m)}
  // species
  CR.species=speciesList();CR.mobs=[];
@@ -883,23 +931,35 @@ function crInit(){
   const cnt=3-Math.min(2,st.killed);for(let k=0;k<cnt;k++)spawnMob(sp,k*1.7);sp.resp=35});
  // fierce predators
  CR.preds=[];['tyrant','roarbear'].forEach((k,i)=>{const t=KSPEC[k],d=kspecCreature(k);const sp={key:k,d,temper:'predator',scale:t.scale,hpM:t.hp,spdM:t.spd,atkM:t.atk,fierce:1,idx:-1,nest:WD.lairs[i]||WD.spots[1]};sp.stats=statsOf(d);CR.preds.push(sp);spawnMob(sp,0);sp.label=addLabel('',()=>{const m=CR.mobs.find(o=>o.sp===sp);return m?m.g.position.clone().setY(m.g.position.y+3.4*sp.scale):new THREE.Vector3(0,-999,0)},'lb fierce')});
- const fol=CR.species.find((sp,i)=>S.cr.sp[i].ally);if(fol){const m=CR.mobs.find(o=>o.sp===fol);if(m)m.follow=true}
+ CR.mobs.forEach(m=>{if(!m.sp.fierce&&spSt(m.sp).ally)markAlly(m)});
  // bones
  CR.bones=[];const rr=mulberry(S.seed+77);for(let i=0;i<4;i++){if(S.cr.bones.includes(i))continue;let x,z,k=0;do{const a=rr()*6.283,d=20+rr()*55;x=Math.cos(a)*d;z=Math.sin(a)*d}while((terrainH(x,z)<1||WD.spots.some(s=>Math.hypot(s.x-x,s.z-z)<10))&&k++<100);const b=boneMesh();b.position.set(x,terrainH(x,z),z);scene.add(b);CR.bones.push({g:b,i});addLabel('🦴 古老骨頭',()=>b.position.clone().setY(b.position.y+1.6))}
  CR.meats=[];
  $('editor').classList.add('hide');$('c3d').classList.remove('hide');c2.classList.add('hide');$('bars').classList.remove('hide');$('cellpanel').classList.add('hide');
  setMusic('creature');curProgress=crProgress;crActions();CR.social=null;
  camera.position.set(pl.position.x+8,pl.position.y+6,pl.position.z+8);
- if(TEST){const sp=CR.mobs.find(m=>m.sp.temper!=='aggressive')||CR.mobs[0];if(sp){const p=sp.g.position;pl.position.set(p.x+3.2,terrainH(p.x+3.2,p.z+1.5),p.z+1.5);WD.cam.yaw=Math.atan2(pl.position.x-p.x,pl.position.z-p.z)+.9;sp.g.rotation.y=0}if(Q.get('dna'))WD.cam.dist=6.5;if(Q.get('pred')){const m=CR.mobs.find(o=>o.sp.key==='tyrant');if(m){const q=m.g.position;pl.position.set(q.x+6,terrainH(q.x+6,q.z+4),q.z+4);WD.cam.yaw=Math.atan2(6,4)+.3;WD.cam.dist=12;WD.cam.pitch=.35;m.rt=.5}}}
+ if(TEST){const sp=CR.mobs.find(m=>m.sp.temper!=='aggressive')||CR.mobs[0];if(sp){const p=sp.g.position;pl.position.set(p.x+3.2,terrainH(p.x+3.2,p.z+1.5),p.z+1.5);WD.cam.yaw=Math.atan2(pl.position.x-p.x,pl.position.z-p.z)+.9;sp.g.rotation.y=0}if(Q.get('dna'))WD.cam.dist=6.5; if(Q.get('pred')){const m=CR.mobs.find(o=>o.sp.key==='tyrant');if(m){const q=m.g.position;pl.position.set(q.x+6,terrainH(q.x+6,q.z+4),q.z+4);WD.cam.yaw=Math.atan2(6,4)+.3;WD.cam.dist=12;WD.cam.pitch=.35;m.rt=.5}}
+ if(Q.get('ally')){const ks=CR.species.filter(sp=>sp.temper!=='aggressive').slice(0,2);ks.forEach(sp=>{spSt(sp).ally=1;spSt(sp).rel=100});let k=0;CR.mobs.forEach(m=>{if(ks.includes(m.sp)){markAlly(m);const a=k++*1.1;m.g.position.set(pl.position.x+Math.cos(a)*3.5,0,pl.position.z+Math.sin(a)*3.5);m.g.position.y=terrainH(m.g.position.x,m.g.position.z)}})}}
 }
 function spawnMob(sp,a){const ns=sp.nest,m=buildCreature(sp.d);m.scale.setScalar(sp.scale);m.position.set(ns.x+Math.cos(a)*3,0,ns.z+Math.sin(a)*3);m.position.y=terrainH(m.position.x,m.position.z);scene.add(m);
- const hp=sp.fierce?(sp.key==='tyrant'?420:340):(30+sp.stats.atk*5+sp.scale*20)*sp.hpM;const o={g:m,sp,hp,max:hp,state:'wander',tx:m.position.x,tz:m.position.z,tt:rnd(0,3),cd:0,angry:0,spd:sp.fierce?(sp.key==='tyrant'?5.6:5):(3+sp.stats.spd*.4)*sp.spdM,follow:false,stun:0,poison:0,ccd:rnd(0,3),fear:0,callT:rnd(2,10),rt:rnd(2,5)};CR.mobs.push(o);return o}
+ const hp=sp.fierce?(sp.key==='tyrant'?420:340):(30+sp.stats.atk*5+sp.scale*20)*sp.hpM;const o={g:m,sp,hp,max:hp,state:'wander',tx:m.position.x,tz:m.position.z,tt:rnd(0,3),cd:0,angry:0,spd:sp.fierce?(sp.key==='tyrant'?5.6:5):(3+sp.stats.spd*.4)*sp.spdM,follow:false,stun:0,poison:0,ccd:rnd(0,3),fear:0,callT:rnd(2,10),rt:rnd(2,5)};CR.mobs.push(o);if(!sp.fierce&&sp.idx>=0&&spSt(sp).ally&&CR.pl)markAlly(o);return o}
+function markAlly(m){m.follow=true;if(m.mark)return;const r=new THREE.Mesh(new THREE.TorusGeometry(1.25,.09,6,28),new THREE.MeshBasicMaterial({color:0x5dff8a}));r.rotation.x=Math.PI/2;r.position.y=.12;m.g.add(r);
+ const cv=document.createElement('canvas');cv.width=cv.height=64;const c=cv.getContext('2d');c.font='48px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('💚',32,36);const spr=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));spr.scale.setScalar(.9/m.sp.scale);let top=0;m.g.traverse(o=>{});spr.position.y=3.1;m.g.add(spr);m.mark=[r,spr]}
+function crMakeAlly(m){const st=spSt(m.sp);if(st.ally||m.sp.fierce)return;st.ally=1;st.rel=100;addDNA(40);sfx.win();sfx.heart();toast(`🤝 ${m.sp.d.name} 成為你的夥伴了！牠們會跟著你、幫你戰鬥 +40🧬`,4000);CR.mobs.filter(o=>o.sp===m.sp).forEach(o=>{doAct(o.g,'happy');markAlly(o);particles(o.g.position.clone().setY(o.g.position.y+1.5),0x5dff8a,12,3)});crCheck();save()}
+function crAllyList(){const c={};for(const m of CR.mobs)if(m.follow){const k=m.sp.key;c[k]=(c[k]||0)+1}const ks=Object.keys(c);return ks.length?'🤝 夥伴：'+ks.map(k=>`${KSRC[k].ic}${KSRC[k].n}×${c[k]}`).join('　'):'🤝 夥伴：還沒有（C 呼喚、G 餵食來交朋友）'}
+function crCall(){initAudio();if((CR.ccall||0)>CR.t)return;CR.ccall=CR.t+2.2;const pl=CR.pl;doAct(pl,'sing');roarSnd(.45,'small');floatText(pl.position.clone().setY(pl.position.y+2.4),'👋 嗨～','#ffe27a');let n=0;
+ for(const m of CR.mobs){const st=spSt(m.sp);if(m.sp.fierce||st.ally)continue;const d=m.g.position.distanceTo(pl.position);if(d>12)continue;if(m.sp.temper==='aggressive'&&st.rel<30){continue}n++;st.rel=Math.min(100,st.rel+6);m.state='watch';setTimeout(()=>{if(m.state==='watch'&&!CR.social)m.state='wander'},2500);animalCall(m.sp.key,.5);floatText(m.g.position.clone().setY(m.g.position.y+2.2),'❓❤️','#ff8fb0');if(st.rel>=100)crMakeAlly(m)}
+ if(!n)toast('附近沒有願意回應的生物（兇的生物要先 G 餵食讓牠消氣）');save()}
+function crFeed(){initAudio();const m=nearestMob(5.5);if(!m){toast('靠近一隻生物再餵牠');return}if(m.sp.fierce){toast(`${m.sp.d.name}太兇猛了，不吃你給的東西！`);sfx.bad();return}const st=spSt(m.sp);if(st.ally){doAct(m.g,'happy');floatText(m.g.position.clone().setY(m.g.position.y+2),'❤️');return}
+ if(S.cr.hunger<15){toast('你自己太餓了（飽足要 15 以上才能分食物）');sfx.bad();return}S.cr.hunger-=12;const gain=Math.round((m.sp.temper==='aggressive'?16:26)*(1+trLv('creature','glow')));st.rel=Math.min(100,st.rel+gain);m.angry=0;CR.mobs.filter(o=>o.sp===m.sp).forEach(o=>o.angry=0);doAct(m.g,'happy');sfx.eat();sfx.heart();particles(m.g.position.clone().setY(m.g.position.y+1.5),0xff8fb0,8,2);floatText(m.g.position.clone().setY(m.g.position.y+2.2),`🍖 ❤️+${gain}`,'#ff8fb0');if(st.rel>=100)crMakeAlly(m);save()}
+function crLayEgg(){if(S.cr.hunger<50){toast('🥚 產卵需要飽足 50 以上，先去吃東西吧！');sfx.bad();return}S.cr.hunger-=35;S.gen=(S.gen||1)+1;const tp=traitPcts('creature');const tops=Object.keys(tp).filter(k=>tp[k]>=.06).sort((a,b)=>tp[b]-tp[a]).slice(0,4).map(k=>KTR[k]?.n||k);
+ S.creature=autoCreature();save();fade(`🥚 第 ${S.gen} 代誕生了！`,tops.length?'繼承了基因：'+tops.join('、'):'繼承了上一代的樣子和能力',()=>{S.cr.pos={x:CR.pl.position.x,z:CR.pl.position.z};S.cr.hp=999;enterStage('creature');toast(`🐣 新的一代更強壯了！（第 ${S.gen} 代：生命和攻擊提升）`,3500)},1800)}
 function crRoar(){initAudio();const t=tierOf(trLv('creature','roar'));if((CR.rcd||0)>CR.t)return;CR.rcd=CR.t+(t>=3?2.5:4);const pl=CR.pl;doAct(pl,'sing');roarSnd(.9,t>=2?'thunder':'mid');particles(pl.position.clone().setY(pl.position.y+1.5),0xffffff,14,6);floatText(pl.position.clone().setY(pl.position.y+2.6),'📢 吼——！','#ffe27a');
  const R=12+t*7;let n=0;for(const m of CR.mobs){const d=m.g.position.distanceTo(pl.position);if(d>R||spSt(m.sp).ally)continue;const weak=!m.sp.fierce&&m.max<=CR.maxhp*1.3;if(m.sp.fierce&&t<3)continue;if(weak||m.sp.fierce){m.fear=m.sp.fierce?3:4.5;m.angry=0;n++;floatText(m.g.position.clone().setY(m.g.position.y+2.2),'😱','#fff')}if(t>=3){m.stun=1.5;m.hp-=8;flash(m.g);if(m.hp<=0)crKill(m)}}
  if(n)sfx.scared();else toast(t>=3?'📢 吼！附近沒有被嚇到的生物':'📢 吼！（比你弱的生物會被嚇跑；吃雷吼熊的 DNA 可以吼得更大聲）')}
 function crResolved(){return S.cr.sp.filter(s=>s.ally||s.ext).length}
 function crProgress(){return Math.min(100,crResolved()/4*100)}
-function crActions(){const L=[{t:'🎵 唱歌 1',f:()=>crSocialKey('sing')},{t:'💃 跳舞 2',f:()=>crSocialKey('dance')},{t:'✨ 擺姿勢 3',f:()=>crSocialKey('pose')},{t:'⚔️ 攻擊 F',f:crAttack},{t:'✋ 吃/喝/互動 E',f:crUse},{t:'📢 吼叫 R',f:crRoar}];const T=k=>tierOf(trLv('creature',k));if(T('horn')>=2)L.push({t:'🦏 衝撞 Q',f:crCharge});if(T('poison')>=2)L.push({t:'🦂 吐毒 Z',f:crSpit});if(T('glow')>=2)L.push({t:'✨ 閃光 X',f:crFlash});if(crProgress()>=100)L.push({t:'🛖 進化到部落階段！',cls:'big',f:()=>{S.done.creature=1;save();goStage('tribe')}});setActions(L)}
+function crActions(){const L=[{t:'🎵 唱歌 1',f:()=>crSocialKey('sing')},{t:'💃 跳舞 2',f:()=>crSocialKey('dance')},{t:'✨ 擺姿勢 3',f:()=>crSocialKey('pose')},{t:'⚔️ 攻擊 F',f:crAttack},{t:'✋ 吃/喝/互動 E',f:crUse},{t:'📢 吼叫 R',f:crRoar},{t:'👋 呼喚 C',f:crCall},{t:'🍖 餵食 G',f:crFeed}];const T=k=>tierOf(trLv('creature',k));if(T('horn')>=2)L.push({t:'🦏 衝撞 Q',f:crCharge});if(T('poison')>=2)L.push({t:'🦂 吐毒 Z',f:crSpit});if(T('glow')>=2)L.push({t:'✨ 閃光 X',f:crFlash});if(crProgress()>=100)L.push({t:'🛖 進化到部落階段！',cls:'big',f:()=>{S.done.creature=1;save();goStage('tribe')}});setActions(L)}
 function nearestMob(r){let best=null,bd=r;for(const m of CR.mobs){const d=m.g.position.distanceTo(CR.pl.position);if(d<bd){bd=d;best=m}}return best}
 const ACTIC={sing:'🎵',dance:'💃',pose:'✨'};
 function crSocialKey(a){initAudio();const pl=CR.pl;
@@ -914,7 +974,7 @@ function crSocialKey(a){initAudio();const pl=CR.pl;
 function renderSocial(){const so=CR.social||TR.social;if(!so)return;$('soTitle').innerHTML=`跟 <b style="color:#ffe27a">${so.name||so.m.sp.d.name}</b> 交朋友！照順序表演：`;$('soSeq').innerHTML=so.seq.map((a,i)=>`<span class="${i<so.i?'ok':i===so.i?'cur':''}">${ACTIC[a]}</span>`).join('');$('soT').style.width=(so.t/so.max*100)+'%'}
 function crSocialEnd(ok){const so=CR.social;CR.social=null;$('social').classList.add('hide');const m=so.m,st=spSt(m.sp);m.state='wander';
  if(ok){const gain=Math.round((20+CR.st.soc*7)*(1+trLv('creature','glow')*1.5));gainDNA('creature',m.sp.key,4);st.rel=Math.min(100,st.rel+gain);doAct(m.g,'happy');sfx.heart();floatText(m.g.position.clone().setY(m.g.position.y+2.2),`❤️ +${gain}`,'#ff8fb0');addDNA(4);
-  if(st.rel>=100&&!st.ally){st.ally=1;addDNA(40);sfx.win();toast(`🤝 ${m.sp.d.name} 跟你成為好朋友了！+40🧬`,3500);CR.mobs.filter(o=>o.sp===m.sp).forEach(o=>{doAct(o.g,'happy');particles(o.g.position.clone().setY(o.g.position.y+1.5),0xff8fb0,10,3)});m.follow=true;crCheck()}}
+  if(st.rel>=100&&!st.ally)crMakeAlly(m)}
  else{st.rel=Math.max(0,st.rel-10);sfx.bad();floatText(m.g.position.clone().setY(m.g.position.y+2.2),'😒 不對！','#ffb0b0');if(m.sp.temper==='shy'){m.state='flee';m.tt=3}}
  save()}
 function crAttack(){initAudio();if(CR.cd>0)return;CR.cd=.55;const pl=CR.pl;doAct(pl,'bite');const m=nearestMob(3.2);sfx.bite();if(!m)return;const st=spSt(m.sp);if(st.ally){toast('牠是你的朋友，不要打牠！');return}
@@ -928,7 +988,7 @@ function crKill(m){const st=spSt(m.sp);scene.remove(m.g);CR.mobs.splice(CR.mobs.
  else if(st.killed>=3&&!st.ext||!CR.mobs.some(o=>o.sp===m.sp)&&!st.ext){st.ext=1;addDNA(25);toast(`⚔️ 你打敗了${m.sp.d.name}族群！+25🧬（牠們之後還會再出現）`,3500);crCheck()}save()}
 function crCheck(){crActions();updateStageBar();if(crProgress()>=100&&!CR.told){CR.told=true;toast('🧠 你的物種變得更聰明了！可以進化到部落階段了',4500);sfx.unlock()}}
 function crUse(){initAudio();const pl=CR.pl,p=pl.position;
- if(p.distanceTo(CR.home)<4){S.cr.pos={x:p.x,z:p.z};S.edReturn='creature';save();goStage('editor');return}
+ if(p.distanceTo(CR.home)<4){crLayEgg();return}
  for(const b of CR.bones)if(b.g.position.distanceTo(p)<3){const locked=Object.keys(PDEF).filter(k=>!S.unlocked[k]);scene.remove(b.g);CR.bones.splice(CR.bones.indexOf(b),1);S.cr.bones.push(b.i);addDNA(15);if(locked.length){const k=locked[Math.floor(Math.random()*locked.length)];S.unlocked[k]=1;sfx.unlock();toast(`🦴 從骨頭裡發現新零件「${PDEF[k].n}」${PDEF[k].ic}！回巢穴裝上吧 +15🧬`,4000)}else{sfx.dna();toast('🦴 挖到骨頭 +15🧬')}LBL.filter(l=>!l.float&&l.el.textContent.includes('骨頭')&&l.getPos().distanceTo(b.g.position)<2).forEach(l=>{l.el.remove();LBL.splice(LBL.indexOf(l),1)});save();return}
  for(const m of CR.meats)if(m.g.position.distanceTo(p)<2.5){scene.remove(m.g);scene.remove(m.b);CR.meats.splice(CR.meats.indexOf(m),1);const nm=KSRC[m.key].n;if(canEat(CR.diet,'meat')){const g2=m.big?30:14;gainDNA('creature',m.key,g2);crEat(m.big?60:35,3);floatText(p.clone().setY(p.y+2.8),`${KSRC[m.key].ic} ${nm} DNA +${g2}`,KSRC[m.key].col)}else{const g2=m.big?18:8;gainDNA('creature',m.key,g2);addDNA(2);sfx.dna();toast(`${DIETN[CR.diet]||'你'}不吃肉，但你吸收了${nm}的 DNA（+${g2}）`);floatText(p.clone().setY(p.y+2.8),`${KSRC[m.key].ic} +${g2}`,KSRC[m.key].col)}crMorphCheck();save();return}
  const pp=nearPlant(p);if(pp&&CR.diet==='water'){const info=KSRC[pp.k],it=pp.items.find(i=>i.visible);it.visible=false;if(!pp.items.some(i=>i.visible))pp.regrow=25;gainDNA('creature',pp.k,5);S.cr.hunger=Math.min(100,S.cr.hunger+10);sfx.drink();floatText(p.clone().setY(p.y+2.8),`🥤 吸 ${info.ic}${info.n} 汁液 DNA +5`,info.col);crMorphCheck();save();return}
@@ -956,9 +1016,12 @@ function crUpdate(dt){const pl=CR.pl,p=pl.position,st=CR.st;CR.t+=dt;CR.cd-=dt;
   if(sp.fierce){m.rt-=dt;if(m.rt<=0&&d<35&&m.fear<=0){m.rt=rnd(5,8);doAct(g,'sing');animalCall(sp.key,(1-d/35)*1.1);floatText(g.position.clone().setY(g.position.y+3*sp.scale),sp.key==='tyrant'?'🦖 吼嗚嗚——！':'🐻 轟隆隆——！','#ff9a7a');if(sp.key==='roarbear'&&d<13){CR.slow=2.5;crHurt(4,null);toast('🐻 雷吼熊的吼聲震得你頭昏眼花！')}if(d<14)particles(g.position.clone().setY(g.position.y+2),0xffd0a0,10,6)}}
   const hostile=!sst.ally&&m.fear<=0&&(m.angry>0||(sp.temper==='aggressive'&&d<10)||(sp.fierce&&d<18));
   if(m.state==='watch'){faceTo(g,dv.x,dv.z,dt)}
-  else if(m.follow&&sst.ally){if(d>4){tx=p.x;tz=p.z;s=Math.max(s,spd*.95)}const en=CR.mobs.find(o=>o!==m&&o.angry>0&&!spSt(o.sp).ally&&o.g.position.distanceTo(g.position)<6);if(en&&m.cd<=0){m.cd=1.2;en.hp-=6;flash(en.g);doAct(g,'bite');if(en.hp<=0)crKill(en)}}
+  else if(m.follow&&sst.ally){let en=null,bd=14;for(const o of CR.mobs){if(o===m||spSt(o.sp).ally)continue;const threat=o.angry>0||o.sp.fierce&&o.g.position.distanceTo(p)<24||o.sp.temper==='aggressive'&&o.g.position.distanceTo(p)<10;if(!threat)continue;const dd=o.g.position.distanceTo(g.position);if(dd<bd){bd=dd;en=o}}
+   if(en&&d<30){const ev=en.g.position.clone().sub(g.position);if(bd>1.4+en.sp.scale*1.2){tx=en.g.position.x;tz=en.g.position.z;s=Math.max(s,spd)}else{faceTo(g,ev.x,ev.z,dt);if(m.cd<=0){m.cd=1.1;const dmg=5+sp.stats.atk*2.2;en.hp-=dmg;en.angry=Math.max(en.angry,6);flash(en.g);doAct(g,'bite');sfx.bite();floatText(en.g.position.clone().setY(en.g.position.y+2),'🤝-'+Math.round(dmg),'#9df07a');if(en.hp<=0)crKill(en)}}}
+   else if(d>4.5){tx=p.x;tz=p.z;s=Math.max(s,spd*.95)}}
   else if(m.fear>0){tx=g.position.x-dv.x;tz=g.position.z-dv.z;s*=1.4}
-  else if(hostile&&!(sp.temper==='shy'&&m.angry>0)){if(sp.fierce&&Math.hypot(g.position.x-sp.nest.x,g.position.z-sp.nest.z)>45&&m.angry<=0){tx=sp.nest.x;tz=sp.nest.z}else if(d>1.6+sp.scale*1.3){tx=p.x;tz=p.z;s*=1.25;if(sp.key==='horn'&&d<9&&m.ccd<=0){m.ccd=4;m.charge=.6}if(m.charge>0){m.charge-=dt;s*=2.8}}else{faceTo(g,dv.x,dv.z,dt);if(m.cd<=0&&sp.fierce){m.cd=1.4;doAct(g,'bite');sfx.bigBite();crHurt(sp.key==='tyrant'?14:11,m);const aw=dv.clone().normalize();moveOnGround(pl,aw.x*1.6,aw.z*1.6)}else if(m.cd<=0){m.cd=1.1;doAct(g,'bite');sfx.bite();crHurt((3+sp.stats.atk*1.8)*sp.atkM,m);if(sp.key==='lizard')CR.poisoned=3}}}
+  else if(hostile&&!(sp.temper==='shy'&&m.angry>0)){if(sp.fierce&&Math.hypot(g.position.x-sp.nest.x,g.position.z-sp.nest.z)>45&&m.angry<=0){tx=sp.nest.x;tz=sp.nest.z}else if(d>1.6+sp.scale*1.3){tx=p.x;tz=p.z;s*=1.25;if(sp.key==='horn'&&d<9&&m.ccd<=0){m.ccd=4;m.charge=.6}if(m.charge>0){m.charge-=dt;s*=2.8}}else{faceTo(g,dv.x,dv.z,dt);if(sp.fierce&&m.cd<=0){const al=CR.mobs.find(o=>o.follow&&o.g.position.distanceTo(g.position)<2.4+sp.scale);if(al&&Math.random()<.5){m.cd=1.4;doAct(g,'bite');sfx.bigBite();al.hp-=sp.key==='tyrant'?14:11;flash(al.g);if(al.hp<=0){toast(`💔 你的夥伴${al.sp.d.name}受傷撤退了（之後會回來）`);crKill(al)}}}
+   if(m.cd<=0&&sp.fierce){m.cd=1.4;doAct(g,'bite');sfx.bigBite();crHurt(sp.key==='tyrant'?14:11,m);const aw=dv.clone().normalize();moveOnGround(pl,aw.x*1.6,aw.z*1.6)}else if(m.cd<=0){m.cd=1.1;doAct(g,'bite');sfx.bite();crHurt((3+sp.stats.atk*1.8)*sp.atkM,m);if(sp.key==='lizard')CR.poisoned=3}}}
   else if(m.state==='flee'||(sp.temper==='shy'&&(m.angry>0||d<3.5&&!sst.ally&&!CR.social))){m.tt-=dt;tx=g.position.x-dv.x;tz=g.position.z-dv.z;s*=1.3;if(m.tt<=0&&m.state==='flee')m.state='wander'}
   else{if(sp.key==='wingbird'&&Math.random()<dt*.3)m.hop=.6;m.tt-=dt;if(m.tt<=0){m.tt=rnd(2,6);const a=rnd(0,6.28),r=rnd(1,9);m.tx=sp.nest.x+Math.cos(a)*r;m.tz=sp.nest.z+Math.sin(a)*r;m.idle=Math.random()<.35}if(!m.idle){tx=m.tx;tz=m.tz;s*=.5}}
   if(tx!==null){const ex=tx-g.position.x,ez=tz-g.position.z,ed=Math.hypot(ex,ez);if(ed>.4){mvm=Math.min(1,s/4);moveOnGround(g,ex/ed*s*dt,ez/ed*s*dt);faceTo(g,ex,ez,dt,6)}}
@@ -975,10 +1038,10 @@ function crUpdate(dt){const pl=CR.pl,p=pl.position,st=CR.st;CR.t+=dt;CR.cd-=dt;
  CR.species.forEach((sp,i)=>{const s=S.cr.sp[i];const ic=KSRC[sp.key].ic;sp.label.set(s.ext?`🪦 ${ic}${sp.d.name}（已打敗・還會再出現）`:s.ally?`🤝 ${ic}${sp.d.name}（好朋友）`:`${{friendly:'😊',shy:'🙈',aggressive:'😠'}[sp.temper]} ${ic}${sp.d.name}・${KTR[KSRC[sp.key].tr].n} ❤️${s.rel}/100`)});
  CR.preds.forEach(sp=>{const m=CR.mobs.find(o=>o.sp===sp);sp.label.set(m?`☠️ ${KSRC[sp.key].ic}${sp.d.name}・兇猛！${KTR[KSRC[sp.key].tr].n} ❤️${Math.max(0,Math.round(m.hp))}/${m.max}`:'')});
  // prompt
- let pr='';if(p.distanceTo(CR.home)<4)pr='按 E 回到生物編輯器（巢穴裡會快速回血）';else{const m=nearestMob(5);if(m&&!CR.social){const s=spSt(m.sp);pr=m.sp.fierce?`☠️ ${m.sp.d.name} 非常兇猛！快逃，或按 R 吼叫、F 攻擊`:s.ally?`${KSRC[m.sp.key].ic}${m.sp.d.name} 是你的朋友 ❤️`:m.sp.temper==='aggressive'||m.angry>0?`${m.sp.d.name} 很兇！按 F 攻擊`:`${m.sp.d.name}：按 1 唱歌 / 2 跳舞 / 3 擺姿勢 交朋友，或 F 攻擊`}else{if(CR.bones.some(b=>b.g.position.distanceTo(p)<3))pr='按 E 挖骨頭';else if(CR.meats.some(m=>m.g.position.distanceTo(p)<2.5))pr='按 E 吃肉';else if(nearPlant(p)&&CR.diet==='water'){const i=KSRC[nearPlant(p).k];pr=`按 E 用吸管吸 ${i.ic}${i.n} 的汁液`}else if(nearWater(p)&&!(nearPlant(p)&&canEat(CR.diet,'fruit')))pr=CR.diet==='water'?'💧 按 E 喝水（吸管嘴：喝水會飽）':'💧 按 E 喝水（回一點血）';else if(nearPlant(p)){const k=nearPlant(p).k,i=KSRC[k];pr=`按 E 吃 ${i.ic}${i.n}（${KTR[i.tr].n} DNA）`}else if(WD.trees.some(t=>t.fruits.some(f=>f.visible)&&Math.hypot(t.x-p.x,t.z-p.z)<3.2))pr='按 E 吃果子'}}
+ let pr='';if(p.distanceTo(CR.home)<4)pr=`🥚 按 E 產卵：誕生第 ${(S.gen||1)+1} 代（會繼承你吃過的基因，飽足需要 50）`;else{const m=nearestMob(5);if(m&&!CR.social){const s=spSt(m.sp);pr=m.sp.fierce?`☠️ ${m.sp.d.name} 非常兇猛！快逃，或按 R 吼叫、F 攻擊`:s.ally?`${KSRC[m.sp.key].ic}${m.sp.d.name} 是你的朋友 ❤️`:m.sp.temper==='aggressive'||m.angry>0?`${m.sp.d.name} 很兇！G 餵食可以讓牠消氣（友好 ${s.rel}/100），或 F 攻擊`:`${m.sp.d.name}（友好 ${s.rel}/100）：C 呼喚 · G 餵食 · 1/2/3 表演 交朋友，或 F 攻擊`}else{if(CR.bones.some(b=>b.g.position.distanceTo(p)<3))pr='按 E 挖骨頭';else if(CR.meats.some(m=>m.g.position.distanceTo(p)<2.5))pr='按 E 吃肉';else if(nearPlant(p)&&CR.diet==='water'){const i=KSRC[nearPlant(p).k];pr=`按 E 用吸管吸 ${i.ic}${i.n} 的汁液`}else if(nearWater(p)&&!(nearPlant(p)&&canEat(CR.diet,'fruit')))pr=CR.diet==='water'?'💧 按 E 喝水（吸管嘴：喝水會飽）':'💧 按 E 喝水（回一點血）';else if(nearPlant(p)){const k=nearPlant(p).k,i=KSRC[k];pr=`按 E 吃 ${i.ic}${i.n}（${KTR[i.tr].n} DNA）`}else if(WD.trees.some(t=>t.fruits.some(f=>f.visible)&&Math.hypot(t.x-p.x,t.z-p.z)<3.2))pr='按 E 吃果子'}}
  {const fm=CR.mobs.find(o=>o.sp.fierce&&o.g.position.distanceTo(p)<22&&o.fear<=0);if(fm&&!pr)pr=`⚠️ 小心！${fm.sp.d.name}正在靠近！`}
  if(CR.t<10&&!pr)pr='WASD 走路 · 拖曳滑鼠轉鏡頭 · 去認識島上的其他生物吧！';$('prompt').textContent=pr;
- CR.hudT=(CR.hudT||0)-dt;if(CR.hudT<=0){CR.hudT=.2;setBars(bar('❤️ 生命',S.cr.hp,CR.maxhp,'linear-gradient(90deg,#ff5e7e,#ff9e9e)')+bar('🍖 飽足',S.cr.hunger,100,'linear-gradient(90deg,#ffb347,#ffe066)')+`<div id="statbox">${S.creature.name} · ${DIETN[CR.diet]||'❓沒有嘴'}<br>🏃 速度 ${st.spd} · ⚔️ 攻擊 ${st.atk} · 🎵 社交 ${st.soc}<br>🛡️ 防禦 ${Math.round(Math.min(.65,trLv('creature','shell')*1.1)*100)}%${CR.poisoned>0?' · 🤢中毒':''}<br>🤝 朋友 ${S.cr.sp.filter(s=>s.ally).length} · ⚔️ 打敗 ${S.cr.sp.filter(s=>s.ext).length} （目標：共 4 種）<br><small>R 吼叫 · M 地圖</small></div>`+dnaPanel('creature'))}
+ CR.hudT=(CR.hudT||0)-dt;if(CR.hudT<=0){CR.hudT=.2;setBars(bar('❤️ 生命',S.cr.hp,CR.maxhp,'linear-gradient(90deg,#ff5e7e,#ff9e9e)')+bar('🍖 飽足',S.cr.hunger,100,'linear-gradient(90deg,#ffb347,#ffe066)')+`<div id="statbox">${S.creature.name} · ${DIETN[CR.diet]||'❓沒有嘴'}<br>🏃 速度 ${st.spd} · ⚔️ 攻擊 ${st.atk} · 🎵 社交 ${st.soc}<br>🛡️ 防禦 ${Math.round(Math.min(.65,trLv('creature','shell')*1.1)*100)}%${CR.poisoned>0?' · 🤢中毒':''}<br>🤝 朋友 ${S.cr.sp.filter(s=>s.ally).length} · ⚔️ 打敗 ${S.cr.sp.filter(s=>s.ext).length} （目標：共 4 種）<br>🧬 第 ${S.gen||1} 代 · 型態 ${S.form?FORMS[S.form].ic+FORMS[S.form].n:'—'}<br>${crAllyList()}</div>`+dnaPanel('creature'))}
  if(Math.floor(CR.t)%10===0&&Math.floor(CR.t-dt)%10!==0){S.cr.pos={x:p.x,z:p.z};save();updateStageBar()}
  updParticles(dt);camFollow(p,dt,1.2)}
 // ---------- plant patches (vegetarian DNA) ----------
@@ -1044,7 +1107,7 @@ function trAddMember(init){const m=trMember(morphed(S.creature),PSCALE*.75);cons
 function trAddPet(sp,init){const g=buildCreature(sp.d);g.scale.setScalar(sp.scale*.75);g.position.copy(TR.pl?TR.pl.position:TR.home).add(new THREE.Vector3(rnd(-2,2),0,rnd(-2,2)));scene.add(g);TR.pets.push({g,sp})}
 function trRivalLook(R){const c=R.r.state==='conquered'?S.creature.color:R.sp.d.color;R.hut.userData.flag.material.color.set(c)}
 function trProgress(){const s=S.tr.rivals.reduce((a,r)=>a+(r.state!=='neutral'?1:Math.min(.9,r.rel/100)),0);return s/S.tr.rivals.length*100}
-function trActions(){setActions([{t:(S.tr.gather?'🍎 採集中… G':'🍎 去採集 G'),cls:S.tr.gather?'on':'',f:trGather},{t:'👥 招募 R (10🍎)',f:trRecruit},{t:'🐾 馴服 T (5🍎)',f:trTame},{t:'🎁 送禮 1',f:()=>trRivalAct('gift')},{t:'🎵 表演 2',f:()=>trRivalAct('show')},{t:'⚔️ 突襲 3',f:()=>trRivalAct('raid')}])}
+function trActions(){setActions([{t:(S.tr.gather?'🍎 採集中… G':'🍎 去採集 G'),cls:S.tr.gather?'on':'',f:trGather},{t:'👥 招募 R (10🍎)',f:trRecruit},{t:'🐾 馴服 T (5🍎)',f:trTame},{t:'🎁 送禮 1',f:()=>trRivalAct('gift')},{t:'🎵 表演 2',f:()=>trRivalAct('show')},{t:'⚔️ 突襲 3',f:()=>trRivalAct('raid')}].concat(S.done.tribe?[{t:'⛵ 造船出海！進入航海時代',cls:'big',f:()=>goStage('sail')}]:[]))}
 function trGather(){S.tr.gather=!S.tr.gather;toast(S.tr.gather?'族人出發去採果子了！':'族人回家休息');trActions();save()}
 function trRecruit(){if(TR.pl.position.distanceTo(TR.home)>12){toast('回到自己的部落才能招募');return}if(TR.mem.length>=10){toast('部落已經滿了（10 人）');return}if(S.tr.food<10){toast('食物不夠（需要 10🍎）');sfx.bad();return}S.tr.food-=10;S.tr.members++;trAddMember(false);sfx.unlock();toast('👥 新族人加入了！');save()}
 function trTame(){let w=null,bd=5;for(const x of TR.wild){const d=x.g.position.distanceTo(TR.pl.position);if(d<bd){bd=d;w=x}}if(!w){toast('靠近野生動物才能馴服');return}if(S.tr.food<5){toast('需要 5🍎 才能馴服');sfx.bad();return}S.tr.food-=5;S.tr.pets++;TR.wild.splice(TR.wild.indexOf(w),1);TR.pets.push({g:w.g,sp:w.sp});doAct(w.g,'happy');particles(w.g.position.clone().setY(w.g.position.y+1),0xff8fb0,12,3);sfx.heart();toast(`🐾 馴服了${w.sp.d.name}！牠會幫部落找食物`);save()}
@@ -1057,7 +1120,7 @@ function trRivalAct(kind){initAudio();if(TR.social&&kind==='show')return;const R
 function trShowKey(a){const so=TR.social,pl=TR.pl;doAct(pl,a);sfx[a]();TR.mem.forEach(m=>{if(m.g.position.distanceTo(pl.position)<10)doAct(m.g,a)});floatText(pl.position.clone().setY(pl.position.y+2.4),ACTIC[a]);if(!so)return;if(so.seq[so.i]===a){so.i++;sfx.good();if(so.i>=so.seq.length){trShowEnd(true)}}else trShowEnd(false);renderSocial()}
 function trShowEnd(ok){const R=TR.social.R;TR.social=null;$('social').classList.add('hide');if(ok){const g=25+TR.st.soc*4;R.r.rel=Math.min(100,R.r.rel+g);sfx.heart();floatText(R.pos.clone().setY(R.pos.y+5),`👏 ❤️+${g}`,'#ff8fb0');R.mem.forEach(m=>doAct(m.g,'happy'));trRelCheck(R)}else{R.r.rel=Math.max(0,R.r.rel-8);sfx.bad();floatText(R.pos.clone().setY(R.pos.y+5),'😒','#fff')}save()}
 function trRelCheck(R){if(R.r.rel>=100&&R.r.state==='neutral'){R.r.state='ally';sfx.win();addDNA(30);toast(`🤝 ${R.sp.d.name}部落成為你的盟友！他們會定期送食物來`,4000);trWinCheck()}updateStageBar()}
-function trWinCheck(){updateStageBar();if(S.tr.rivals.every(r=>r.state!=='neutral')&&!S.done.tribe){S.done.tribe=1;save();setTimeout(()=>{sfx.win();const al=S.tr.rivals.filter(r=>r.state==='ally').length,co=S.tr.rivals.length-al;$('endTxt').innerHTML=`${S.creature.name}部落現在有 ${TR.mem.length} 位族人、${S.tr.pets} 隻寵物。<br>🤝 盟友 ${al} 個 · ⚔️ 征服 ${co} 個 · 🧬 DNA ${Math.floor(S.dna)}`;$('endov').classList.remove('hide')},1500)}}
+function trWinCheck(){updateStageBar();if(S.tr.rivals.every(r=>r.state!=='neutral')&&!S.done.tribe){S.done.tribe=1;save();setTimeout(()=>{sfx.win();const al=S.tr.rivals.filter(r=>r.state==='ally').length,co=S.tr.rivals.length-al;toast(`🎉 部落統一全島！🤝 盟友 ${al} 個 · ⚔️ 征服 ${co} 個。現在可以造船出海，探索星球的大海了！`,6000);trActions()},1500)}}
 function trUpdate(dt){const pl=TR.pl,p=pl.position;TR.t+=dt;
  const dir=inputDir();let mv=0;const spd=4.5+TR.st.spd*.6;if(dir){mv=1;moveOnGround(pl,dir.x*spd*dt,dir.z*spd*dt);faceTo(pl,dir.x,dir.z,dt)}const gh=terrainH(p.x,p.z);TR.vy-=22*dt;p.y+=TR.vy*dt;if(p.y<=gh){p.y=gh;TR.vy=0}animCreature(pl,dt,mv);
  // fire flicker
@@ -1099,17 +1162,177 @@ function trUpdate(dt){const pl=TR.pl,p=pl.position;TR.t+=dt;
  setBars(`<div id="statbox">👑 ${S.creature.name}部落<br>🍎 食物 <b>${S.tr.food}</b> · 👥 族人 <b>${TR.mem.length}</b>/10 · 🐾 寵物 <b>${S.tr.pets}</b><br>${S.tr.rivals.map(r=>{const R=TR.rivals.find(x=>x.r===r);return`${R.sp.d.name}部落：${r.state==='ally'?'🤝盟友':r.state==='conquered'?'🏳️已征服':'❤️'+Math.floor(r.rel)}`}).join('<br>')}</div>`);
  if(Math.floor(TR.t)%10===0&&Math.floor(TR.t-dt)%10!==0){save();updateStageBar()}
  updPlants(dt,TR.t);updParticles(dt);camFollow(p,dt,1.2)}
+// ---------- SAILING STAGE & FINAL BATTLE ----------
+const SL={};const SEA_R=330;
+const HULLS={canoe:{n:'快速獨木舟',ic:'🛶',spd:1.3,hp:80,can:1,d:'最快，但比較脆弱'},sloop:{n:'平衡帆船',ic:'⛵',spd:1,hp:110,can:2,d:'速度和耐打都不錯'},galleon:{n:'重型戰艦',ic:'🚢',spd:.8,hp:150,can:3,d:'很慢，但很耐打、砲最多'}};
+const SAILC=['#ffffff','#ff6b6b','#ffd93d','#6bcBff','#b48cff'],FIGS={dragon:'🐉 龍頭',shark:'🦈 鯊魚',star:'⭐ 星星',squid:'🐙 章魚'};
+const ISLN=['翡翠島','火山島','貝殼灣','迷霧島','巨木島','珊瑚環礁','骷髏岩'];
+function sailState(){if(!S.sail)S.sail={hull:'sloop',col:'#ffffff',fig:'dragon',built:false,food:30,wood:10,found:{},tribes:{},friends:{},upg:0,hp:110};return S.sail}
+function seaScene(storm){scene=new THREE.Scene();scene.add(skyDome(storm?'#4a5878':'#4fb0ff',storm?'#9aa2b8':'#dff4ff'));scene.fog=new THREE.Fog(storm?0x7a8498:0xcfeeff,storm?80:120,storm?300:420);
+ scene.add(new THREE.HemisphereLight(storm?0xd0d8f0:0xe9f7ff,0x305070,storm?1.3:1.2));const sun=new THREE.DirectionalLight(storm?0xe0e4ff:0xfff1d6,storm?2:2.4);sun.position.set(40,60,20);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,near:1,far:200});scene.add(sun);scene.add(sun.target);SL.sun=sun;
+ camera.clearViewOffset();camera.fov=55;camera.aspect=innerWidth/innerHeight;camera.far=900;camera.updateProjectionMatrix();
+ const g=new THREE.PlaneGeometry(260,260,70,70);g.rotateX(-Math.PI/2);SL.wg=g;SL.wbase=Float32Array.from(g.attributes.position.array);const w=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:storm?0x2f6f96:0x2a93d0,roughness:.25,metalness:.15,transparent:true,opacity:.95,flatShading:true}));w.receiveShadow=true;scene.add(w);SL.water=w;
+ const far=new THREE.Mesh(new THREE.PlaneGeometry(2000,2000),new THREE.MeshStandardMaterial({color:storm?0x2a6488:0x2585c0,roughness:.4}));far.rotation.x=-Math.PI/2;far.position.y=-.35;scene.add(far);
+ WD.cam={yaw:.9,pitch:.36,dist:24};WD.parts=[];SL.t=0;SL.balls=[];SL.rings=[];SL.storm=storm;
+ if(storm){const rg=new THREE.BufferGeometry(),n=900,pa=new Float32Array(n*3);for(let i=0;i<n;i++){pa[i*3]=rnd(-60,60);pa[i*3+1]=rnd(0,50);pa[i*3+2]=rnd(-60,60)}rg.setAttribute('position',new THREE.BufferAttribute(pa,3));SL.rain=new THREE.Points(rg,new THREE.PointsMaterial({color:0xcfe4ff,size:.25,transparent:true,opacity:.7}));scene.add(SL.rain)}}
+function waveH(x,z,t){return Math.sin(x*.09+t*1.3)*.35+Math.cos(z*.11+t*1.1)*.3+Math.sin((x+z)*.05+t*.7)*.25*(SL.storm?2.2:1)}
+function updWater(cx,cz){const a=SL.wg.attributes.position,b=SL.wbase,t=SL.t;const ox=Math.round(cx/4)*4,oz=Math.round(cz/4)*4;SL.water.position.set(ox,0,oz);for(let i=0;i<a.count;i++){const x=b[i*3]+ox,z=b[i*3+2]+oz;a.array[i*3+1]=waveH(x,z,t)}a.needsUpdate=true;SL.wg.computeVertexNormals()}
+function buildShip(o){const g=new THREE.Group(),H=HULLS[o.hull]||HULLS.sloop,k=o.hull==='canoe'?.8:o.hull==='galleon'?1.3:1;const M=(c,x={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7},x));const wood=M(o.dark?0x3a2a22:0x8a5a3a),mats=[];
+ const hull=new THREE.Mesh(new THREE.BoxGeometry(6*k,1.3*k,2.4*k),wood);hull.position.y=.3*k;hull.castShadow=true;g.add(hull);const bow=new THREE.Mesh(new THREE.ConeGeometry(1.2*k,2.2*k,4),wood);bow.rotation.z=-Math.PI/2;bow.rotation.x=Math.PI/4;bow.scale.set(1,1,.55);bow.position.set(4.05*k,.3*k,0);g.add(bow);
+ const deck=new THREE.Mesh(new THREE.BoxGeometry(5.8*k,.15,2.1*k),M(0xc8955a));deck.position.y=.98*k;g.add(deck);
+ const nm=o.hull==='galleon'?2:1;for(let i=0;i<nm;i++){const mx=nm===2?(i?-1.4:1.2)*k:.3*k;const mast=new THREE.Mesh(GEO.cyl,M(0x6a4a2a));mast.scale.set(.12*k,6*k,.12*k);mast.position.set(mx,3.9*k,0);g.add(mast);
+  const sail=new THREE.Mesh(new THREE.CylinderGeometry(3*k,3*k,3.6*k,12,1,true,-.6,1.2),M(o.col||'#fff',{side:THREE.DoubleSide,roughness:.9}));sail.rotation.y=Math.PI/2;sail.position.set(mx-2.6*k,4.2*k,0);sail.castShadow=true;g.add(sail);g.userData.sail=sail;
+  const flag=new THREE.Mesh(new THREE.PlaneGeometry(1.1*k,.6*k),M(o.flag||o.col||'#f55',{side:THREE.DoubleSide}));flag.position.set(mx-.55*k,7.1*k,0);g.add(flag);g.userData.flag=flag}
+ for(let i=0;i<(H.can||1);i++)for(const s of[-1,1]){const c=new THREE.Mesh(GEO.cyl,M(0x222222,{metalness:.6}));c.scale.set(.18*k,.9*k,.18*k);c.rotation.x=Math.PI/2;c.position.set((1.6-i*1.5)*k,.75*k,s*1.3*k);g.add(c)}
+ const fc={dragon:0x3fbf6a,shark:0x8a9aaa,star:0xffd34d,squid:0xb46aff}[o.fig]||0xffd34d;const fh=new THREE.Mesh(GEO.sph,M(fc));fh.scale.set(.6*k,.55*k,.5*k);fh.position.set(5.1*k,1.4*k,0);g.add(fh);if(o.fig==='dragon'||o.fig==='squid'){for(const s of[-1,1]){const h=new THREE.Mesh(GEO.cone,M(0xfff3d6));h.scale.set(.15*k,.6*k,.15*k);h.position.set(5*k,2*k,s*.25*k);g.add(h)}}if(o.fig==='star'){const st=new THREE.Mesh(new THREE.OctahedronGeometry(.5*k),M(0xffe066,{emissive:0x664400}));st.position.set(5.3*k,1.9*k,0);g.add(st)}
+ for(const s of[-1,1]){const e=new THREE.Mesh(GEO.sphLo,M(0xffffff));e.scale.setScalar(.14*k);e.position.set(5.55*k,1.55*k,s*.22*k);g.add(e)}
+ if(o.crew){const c=buildCreature(morphed(S.creature));c.scale.setScalar(.38*k);c.position.set(-1.2*k,1.05*k,0);g.add(c);g.userData.crew=c}
+ g.traverse(m=>{if(m.isMesh&&m.material.emissive)mats.push(m.material)});g.userData.mats=mats;g.userData.k=k;return g}
+function seaCreatureMesh(kind){const g=new THREE.Group(),M=(c,x={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.5},x));
+ if(kind==='whale'){const b=new THREE.Mesh(GEO.sph,M(0x4a6aa8));b.scale.set(5,1.6,1.9);g.add(b);const bel=new THREE.Mesh(GEO.sph,M(0xdfe8ff));bel.scale.set(4.2,1,1.5);bel.position.y=-.7;g.add(bel);const t=new THREE.Mesh(GEO.sph,M(0x4a6aa8));t.scale.set(.8,.25,2);t.position.set(-5.2,.3,0);g.add(t);g.userData.tail=t;for(const s of[-1,1]){const e=new THREE.Mesh(GEO.sphLo,M(0x111111));e.scale.setScalar(.22);e.position.set(3.4,.2,s*1.45);g.add(e)}}
+ else if(kind==='dolphin'){const b=new THREE.Mesh(GEO.sph,M(0x8ab4d8));b.scale.set(1.8,.6,.6);g.add(b);const n=new THREE.Mesh(GEO.cone,M(0x8ab4d8));n.scale.set(.25,.9,.25);n.rotation.z=-Math.PI/2;n.position.x=2;g.add(n);const f=new THREE.Mesh(GEO.cone,M(0x6a94b8));f.scale.set(.25,.6,.1);f.position.set(0,.65,0);g.add(f);const t=new THREE.Mesh(GEO.sph,M(0x6a94b8));t.scale.set(.3,.1,.8);t.position.x=-1.9;g.add(t);g.userData.tail=t;for(const s of[-1,1]){const e=new THREE.Mesh(GEO.sphLo,M(0x111111));e.scale.setScalar(.09);e.position.set(1.3,.12,s*.45);g.add(e)}}
+ else if(kind==='serpent'){const segs=[];for(let i=0;i<9;i++){const sg=new THREE.Mesh(GEO.sph,M(i%2?0x2f7a4a:0x3a9a5a));const r=1.1-i*.08;sg.scale.setScalar(r);sg.position.x=-i*1.5;g.add(sg);segs.push(sg)}const jaw=new THREE.Mesh(GEO.cone,M(0xfff3d6));jaw.scale.set(.3,.8,.3);jaw.rotation.z=-Math.PI/2;jaw.position.set(1.2,-.2,0);g.add(jaw);for(const s of[-1,1]){const e=new THREE.Mesh(GEO.sphLo,M(0xff3030,{emissive:0xaa0000}));e.scale.setScalar(.2);e.position.set(.7,.5,s*.5);g.add(e)}g.userData.segs=segs}
+ else{const d=new THREE.Mesh(new THREE.SphereGeometry(1,14,8,0,6.283,0,Math.PI/2),M(0xff8fd8,{transparent:true,opacity:.7,emissive:0x802060,emissiveIntensity:.6}));g.add(d);for(let i=0;i<6;i++){const t=new THREE.Mesh(GEO.cyl,M(0xffb0e8,{transparent:true,opacity:.6}));t.scale.set(.05,1.6,.05);t.position.set(Math.cos(i)*.5,-.8,Math.sin(i)*.5);g.add(t)}}
+ const mats=[];g.traverse(m=>{if(m.isMesh&&m.material.emissive)mats.push(m.material)});g.userData.mats=mats;return g}
+function islandMesh(r,kind,col){const g=new THREE.Group(),M=(c,x={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.9},x));const sand=new THREE.Mesh(new THREE.CylinderGeometry(r,r*1.15,1.6,24),M(kind==='skull'?0x77706a:0xead38f));sand.position.y=.2;sand.receiveShadow=true;g.add(sand);
+ const hill=new THREE.Mesh(new THREE.ConeGeometry(r*.75,kind==='volcano'?r*1.1:r*.5,18),M(kind==='volcano'?0x6a5a4a:kind==='skull'?0x55504a:0x5fb04a,{flatShading:true}));hill.position.y=kind==='volcano'?r*.55+.8:r*.25+.8;hill.castShadow=true;g.add(hill);
+ if(kind==='volcano'){const lava=new THREE.Mesh(GEO.sph,M(0xff6a20,{emissive:0xff4400,emissiveIntensity:1}));lava.scale.set(r*.18,r*.08,r*.18);lava.position.y=r*1.1+.8;g.add(lava)}
+ if(kind==='skull'){const sk=new THREE.Mesh(GEO.sph,M(0xeeeadd));sk.scale.set(r*.3,r*.26,r*.28);sk.position.y=r*.6;g.add(sk);for(const s of[-1,1]){const e=new THREE.Mesh(GEO.sphLo,M(0x111111));e.scale.setScalar(r*.08);e.position.set(r*.24,r*.65,s*r*.1);g.add(e)}}
+ const tr=new THREE.MeshStandardMaterial({color:0x8a5a3a}),lf=new THREE.MeshStandardMaterial({color:0x3fae4f,roughness:.8});const nt=kind==='skull'?0:kind==='forest'?9:4;for(let i=0;i<nt;i++){const a=i*2.4,d=r*(.55+(i%3)*.12);const t=new THREE.Mesh(GEO.cyl,tr);t.scale.set(.2,3,.2);t.position.set(Math.cos(a)*d,2.4,Math.sin(a)*d);g.add(t);const l=new THREE.Mesh(GEO.sph,lf);l.scale.set(1.3,.6,1.3);l.position.set(Math.cos(a)*d,4,Math.sin(a)*d);l.castShadow=true;g.add(l)}
+ if(kind==='tribe'){for(let i=0;i<3;i++){const h=hutMesh(col,false);h.scale.setScalar(.6);const a=i*2.1+.5;h.position.set(Math.cos(a)*r*.6,.9,Math.sin(a)*r*.6);g.add(h)}}
+ if(kind==='treasure'){const ch=new THREE.Mesh(new THREE.BoxGeometry(1.4,1,1),M(0xb07a2a,{emissive:0x553300,emissiveIntensity:.5}));ch.position.y=1.5;g.add(ch)}
+ return g}
+// ----- sail stage -----
+function sailInit(){const st=sailState();if(!st.built){openShipyard();}
+ seaScene(false);clearLabels();$('c3d').classList.remove('hide');c2.classList.add('hide');$('bars').classList.remove('hide');
+ SL.hullD=HULLS[st.hull];SL.maxhp=SL.hullD.hp+st.upg*30;st.hp=Math.min(st.hp||SL.maxhp,SL.maxhp);
+ const ship=buildShip({hull:st.hull,col:st.col,fig:st.fig,crew:1});scene.add(ship);SL.ship=ship;SL.v=0;SL.h=0;SL.cd=0;ship.position.set(0,0,0);
+ // islands
+ const r=mulberry(S.seed+505);SL.isl=[];const kinds=['tribe','volcano','tribe','treasure','forest','tribe','skull'];const sps=speciesList();
+ for(let i=0;i<7;i++){const a=i/7*6.283+r()*.5,d=90+r()*170,x=Math.cos(a)*d,z=Math.sin(a)*d,rad=9+r()*6;const kind=kinds[i];const sp=kind==='tribe'?sps[(i*3)%sps.length]:null;const g=islandMesh(rad,kind,sp?sp.d.color:0);g.position.set(x,0,z);scene.add(g);
+  const I={i,name:kind==='tribe'?`${ISLN[i]}（${sp.d.name}部落）`:ISLN[i],x,z,r:rad,kind,sp,g};I.label=addLabel('',()=>new THREE.Vector3(x,rad*.9+7,z));SL.isl.push(I)}
+ // sea creatures
+ SL.sea=[];const add=(kind,n,hp)=>{for(let i=0;i<n;i++){const g=seaCreatureMesh(kind);const a=r()*6.283,d=40+r()*240;g.position.set(Math.cos(a)*d,0,Math.sin(a)*d);scene.add(g);SL.sea.push({kind,g,hp,max:hp,h:r()*6,t:0,cd:0,home:g.position.clone(),rel:(st.friends[kind]||0)>i?100:0,follow:(st.friends[kind]||0)>i})}};
+ add('whale',2,200);add('dolphin',4,60);add('serpent',2,140);add('jelly',6,20);
+ SL.sea.forEach(c=>{if(c.follow)seaMark(c)});
+ // pirates & allied ships
+ SL.pir=[];const sk=SL.isl[6];for(let i=0;i<2;i++){const g=buildShip({hull:'sloop',col:'#222',flag:'#111',dark:1,fig:'shark'});g.position.set(sk.x+15+i*8,0,sk.z+10);scene.add(g);const o={g,hp:90,max:90,h:0,cd:2,home:g.position.clone()};o.label=addLabel('',()=>o.g.position.clone().setY(9));SL.pir.push(o)}
+ SL.fleet=[];Object.keys(st.tribes).forEach(k=>{if(st.tribes[k].ally)sailAddFleet(SL.isl[+k])});
+ setMusic('sail');curProgress=sailProgress;SL.dock=null;sailActions();
+ camera.position.set(-20,14,20);
+ if(TEST){st.built=true;$('shipyard').classList.add('hide');if(Q.get('near')){const I=SL.isl[0];ship.position.set(I.x-I.r-9,0,I.z);SL.h=0}else{const I=SL.isl[3];ship.position.set(I.x-I.r-30,0,I.z+6);}const wl=SL.sea.find(c=>c.kind==='whale');wl.g.position.copy(ship.position).add(new THREE.Vector3(10,0,-9));const dl=SL.sea.filter(c=>c.kind==='dolphin');dl.forEach((c,i)=>c.g.position.copy(ship.position).add(new THREE.Vector3(6+i*2.5,0,8)));WD.cam.yaw=1.2;WD.cam.dist=30}}
+function seaMark(c){c.follow=true;if(c.mark)return;const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');x.font='48px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('💚',32,36);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));s.scale.setScalar(c.kind==='whale'?2.2:1.4);s.position.y=c.kind==='whale'?3.6:2;c.g.add(s);c.mark=s}
+function sailAddFleet(I){const g=buildShip({hull:'sloop',col:I.sp?I.sp.d.color:'#9df07a',fig:'star'});g.position.copy(SL.ship.position).add(new THREE.Vector3(rnd(-12,-6),0,rnd(-8,8)));scene.add(g);const o={g,h:0,name:I.sp?I.sp.d.name:'盟友',col:I.sp?I.sp.d.color:'#9df07a'};const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');x.font='48px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('🤝',32,36);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));s.scale.setScalar(2.2);s.position.y=9;g.add(s);SL.fleet.push(o);return o}
+function sailProgress(){const st=sailState();const f=Object.keys(st.found).length,a=Object.values(st.tribes).filter(t=>t.ally).length;return Math.min(100,Math.min(5,f)/5*60+Math.min(1,a)*40)}
+function sailActions(){const st=sailState(),L=[];if(SL.dock&&SL.dock.kind==='tribe'){const t=st.tribes[SL.dock.i]||{};if(!t.ally){L.push({t:'🎁 送禮 1 (10🍎)',f:()=>sailTribe('gift')})}L.push({t:'🔁 交易 2 (5🍎→10🪵)',f:()=>sailTribe('trade')})}
+ L.push({t:'🏝️ 登島 E',f:sailUse},{t:'💥 開砲 F',f:sailFire},{t:'👋 呼喚 C',f:sailCall},{t:'🐟 餵食 G',f:sailFeed},{t:`🔨 強化船 (20🪵)`,f:sailUpgrade});
+ if(sailProgress()>=100)L.push({t:'⚔️ 前往最終決戰！',cls:'big',f:()=>{S.done.sail=1;save();goStage('battle')}});setActions(L)}
+function sailUse(){initAudio();const p=SL.ship.position,st=sailState();const I=SL.isl.find(I=>Math.hypot(I.x-p.x,I.z-p.z)<I.r+10);if(!I){toast('靠近一座島嶼再按 E 登島');return}
+ if(!st.found[I.i]){st.found[I.i]=1;sfx.unlock();let msg=`🗺️ 發現了「${I.name}」！`;if(I.kind==='treasure'){addDNA(60);st.food+=20;msg+=' 找到古代寶藏 +60🧬 +20🍎'}else if(I.kind==='volcano'){st.wood+=10;addDNA(25);msg+=' 火山石和硬木 +10🪵 +25🧬'}else if(I.kind==='forest'){st.wood+=30;msg+=' 好多木頭 +30🪵'}else if(I.kind==='skull'){addDNA(30);msg+=' 這裡是海盜的巢穴！小心黑帆船 +30🧬'}else{st.food+=10;addDNA(20);msg+=` 遇見了${I.sp.d.name}部落！靠岸時可以送禮、交易 +20🧬`}toast(msg,4500);floatText(p.clone().setY(6),'🗺️ 新發現！','#ffe27a')}
+ else{st.food+=4;st.wood+=3;sfx.eat();toast(`在「${I.name}」補給：+4🍎 +3🪵`)}st.hp=Math.min(SL.maxhp,st.hp+25);save();sailActions();updateStageBar()}
+function sailTribe(a){const I=SL.dock,st=sailState();if(!I)return;const t=st.tribes[I.i]=st.tribes[I.i]||{rel:0,ally:0};if(a==='gift'){if(st.food<10){toast('食物不夠（需要 10🍎）');sfx.bad();return}st.food-=10;t.rel=Math.min(100,t.rel+35);sfx.heart();toast(`${I.sp.d.name}部落很開心！友好度 ${t.rel}/100`);if(t.rel>=100&&!t.ally){t.ally=1;sfx.win();addDNA(40);sailAddFleet(I);toast(`🤝 ${I.sp.d.name}部落和你結盟了！他們派出一艘船加入你的艦隊 +40🧬`,4500)}}
+ else{if(st.food<5){toast('食物不夠');sfx.bad();return}st.food-=5;st.wood+=10;sfx.good();toast('交易成功：+10🪵')}save();sailActions();updateStageBar()}
+function sailUpgrade(){const st=sailState();if(st.wood<20){toast('木材不夠（需要 20🪵，去森林島或交易）');sfx.bad();return}st.wood-=20;st.upg++;SL.maxhp=SL.hullD.hp+st.upg*30;st.hp=SL.maxhp;sfx.unlock();toast(`🔨 船強化到 Lv.${st.upg+1}！生命 ${SL.maxhp}、砲彈更痛`);save()}
+function nearSea(r,f){let b=null,bd=r;for(const c of SL.sea){if(f&&!f(c))continue;const d=c.g.position.distanceTo(SL.ship.position);if(d<bd){bd=d;b=c}}return b}
+function sailCall(){initAudio();if((SL.ccd||0)>SL.t)return;SL.ccd=SL.t+2;roarSnd(.5,'small');floatText(SL.ship.position.clone().setY(7),'👋 嗚～','#ffe27a');let n=0;for(const c of SL.sea){if(c.kind==='serpent'||c.kind==='jelly'||c.follow)continue;if(c.g.position.distanceTo(SL.ship.position)<25){c.rel=Math.min(100,c.rel+8);n++;floatText(c.g.position.clone().setY(3),'❓❤️','#ff8fb0');tone(c.kind==='whale'?160:900,.5,{type:'sine',v:.15,to:c.kind==='whale'?90:1400});if(c.rel>=100)seaFriend(c)}}if(!n)toast('附近沒有友善的海洋生物（鯨魚、海豚）')}
+function sailFeed(){initAudio();const c=nearSea(14,c=>c.kind==='whale'||c.kind==='dolphin');if(!c){toast('靠近鯨魚或海豚再餵食');return}if(c.follow){floatText(c.g.position.clone().setY(3),'❤️');return}const st=sailState();if(st.food<5){toast('食物不夠（需要 5🍎）');sfx.bad();return}st.food-=5;c.rel=Math.min(100,c.rel+34);sfx.eat();sfx.heart();floatText(c.g.position.clone().setY(3.5),`🐟 ❤️${c.rel}/100`,'#ff8fb0');if(c.rel>=100)seaFriend(c);save()}
+function seaFriend(c){seaMark(c);const st=sailState();st.friends[c.kind]=SL.sea.filter(o=>o.kind===c.kind&&o.follow).length;sfx.win();toast(`🤝 ${c.kind==='whale'?'🐋 大鯨魚':'🐬 海豚'}成為你的夥伴！牠會跟著船、在決戰時幫忙`,4000);save()}
+function shootBall(from,to,dmg,onHit,col=0x222222){const m=new THREE.Mesh(GEO.sphLo,new THREE.MeshStandardMaterial({color:col}));m.scale.setScalar(.35);m.position.copy(from);scene.add(m);SL.balls.push({m,a:from.clone(),b:to.clone(),t:0,T:clamp(from.distanceTo(to)/40,.35,1.1),onHit,dmg})}
+function updBalls(dt){for(let i=SL.balls.length-1;i>=0;i--){const b=SL.balls[i];b.t+=dt;const u=Math.min(1,b.t/b.T);b.m.position.lerpVectors(b.a,b.b,u);b.m.position.y+=Math.sin(u*Math.PI)*b.a.distanceTo(b.b)*.18;if(u>=1){scene.remove(b.m);SL.balls.splice(i,1);particles(b.b.clone().setY(.5),0xffffff,6,4);b.onHit&&b.onHit(b.dmg)}}}
+function cannonFX(p){noiseHit(.25,{f:500,v:.35,q:.7});tone(80,.3,{v:.3,to:40});particles(p.clone().setY(2),0xdddddd,6,3)}
+function sailFire(){initAudio();if(SL.cd>0)return;const st=sailState();SL.cd=.9;const p=SL.ship.position;const tg=[...SL.sea.filter(c=>c.kind==='serpent'&&c.hp>0).map(c=>({o:c,g:c.g})),...SL.pir.filter(o=>o.hp>0).map(o=>({o,g:o.g}))];let b=null,bd=45;for(const t of tg){const d=t.g.position.distanceTo(p);if(d<bd){bd=d;b=t}}cannonFX(p);if(!b){toast('💥 砰！（附近沒有敵人：海蛇、黑帆海盜船）');return}
+ const dmg=14+st.upg*5;for(let i=0;i<SL.hullD.can;i++)setTimeout(()=>shootBall(p.clone().setY(1.5),b.g.position.clone().add(new THREE.Vector3(rnd(-1,1),.5,rnd(-1,1))),dmg,d=>{b.o.hp-=d;flash(b.g);floatText(b.g.position.clone().setY(4),'-'+d,'#ffd0a0');if(b.o.hp<=0&&!b.o.dead){b.o.dead=1;scene.remove(b.g);if(b.o.label)b.o.label.set('');b.o.respawn=60;addDNA(25);st.food+=8;st.wood+=8;sfx.win();toast('🏆 擊退了敵人！+25🧬 +8🍎 +8🪵')}}),i*150)}
+function sailHurt(n,src){const st=sailState();st.hp-=n;flash(SL.ship);sfx.hurt();floatText(SL.ship.position.clone().setY(6),'-'+Math.round(n),'#ff6b7d');if(st.hp<=0){st.hp=SL.maxhp;toast('💫 船快沉了！族人把船拖回出發點修好了',3500);SL.ship.position.set(0,0,0);SL.v=0}}
+function shipMove(dt,spdMul){const k=KEYS;let thr=0,turn=0;if(k.KeyW||k.ArrowUp)thr=1;if(k.KeyS||k.ArrowDown)thr=-.5;if(k.KeyA||k.ArrowLeft)turn=1;if(k.KeyD||k.ArrowRight)turn=-1;const top=13*spdMul;SL.v=lerp(SL.v,thr*top,dt*(thr?.8:.5));SL.h+=turn*dt*(1.1-Math.min(.5,Math.abs(SL.v)/top*.4));const sh=SL.ship;const nx=sh.position.x+Math.cos(SL.h)*SL.v*dt,nz=sh.position.z-Math.sin(SL.h)*SL.v*dt;
+ const blocked=(SL.isl||[]).some(I=>Math.hypot(I.x-nx,I.z-nz)<I.r+2.5);if(!blocked&&Math.hypot(nx,nz)<SEA_R){sh.position.x=nx;sh.position.z=nz}else SL.v*=.3;sh.rotation.y=SL.h;sh.position.y=waveH(sh.position.x,sh.position.z,SL.t)-.1;sh.rotation.z=Math.sin(SL.t*1.4)*.04;sh.rotation.x=Math.cos(SL.t*1.1)*.05;if(sh.userData.crew)animCreature(sh.userData.crew,dt,0)}
+function swimTo(c,tx,tz,spd,dt){const dx=tx-c.g.position.x,dz=tz-c.g.position.z,d=Math.hypot(dx,dz);if(d>.5){const tg=Math.atan2(-dz,dx);let df=tg-c.h;while(df>Math.PI)df-=6.283;while(df<-Math.PI)df+=6.283;c.h+=clamp(df,-2*dt,2*dt);c.g.position.x+=Math.cos(c.h)*spd*dt;c.g.position.z-=Math.sin(c.h)*spd*dt}c.g.rotation.y=c.h}
+function seaCreaturesUpd(dt,foes){const p=SL.ship.position;for(const c of SL.sea){if(c.dead){c.respawn-=dt;if(c.respawn<=0){c.dead=0;c.hp=c.max;c.g.position.copy(c.home);scene.add(c.g)}continue}c.t+=dt;c.cd-=dt;const d=c.g.position.distanceTo(p);const sp=c.kind==='whale'?5:c.kind==='dolphin'?11:c.kind==='serpent'?8:1.2;
+  if(c.follow){const foe=foes&&foes();if(foe&&foe.g.position.distanceTo(c.g.position)<40){swimTo(c,foe.g.position.x,foe.g.position.z,sp*1.3,dt);if(c.g.position.distanceTo(foe.g.position)<(foe.big?16:5)&&c.cd<=0){c.cd=2;foe.hit(c.kind==='whale'?16:7,c);floatText(c.g.position.clone().setY(3),c.kind==='whale'?'🐋 衝撞！':'🐬 撞！','#9df07a')}}else if(d>12)swimTo(c,p.x-Math.cos(SL.h)*8+Math.sin(c.t)*4,p.z+Math.sin(SL.h)*8+Math.cos(c.t)*4,Math.max(sp,Math.abs(SL.v)*1.1),dt)}
+  else if(c.kind==='serpent'&&d<35&&STAGE==='sail'){swimTo(c,p.x,p.z,sp,dt);if(d<5&&c.cd<=0){c.cd=1.6;sailHurt(10,c);sfx.bigBite()}}
+  else{if(Math.hypot(c.g.position.x-c.home.x,c.g.position.z-c.home.z)>25||Math.random()<dt*.2)c.th=Math.atan2(c.home.z-c.g.position.z,c.home.x-c.g.position.x)+rnd(-1,1);swimTo(c,c.g.position.x+Math.cos(c.th||0)*10,c.g.position.z+Math.sin(c.th||0)*10,sp*.6,dt);if(c.kind==='jelly'&&d<4&&c.cd<=0){c.cd=2;sailHurt(4);toast('⚡ 被水母螫到了！')}}
+  const by=c.kind==='jelly'?Math.sin(c.t*2)*.3:c.kind==='whale'?Math.sin(c.t*.6)*.6-.4:c.kind==='dolphin'?Math.max(-.5,Math.sin(c.t*2.5)*1.4):0;c.g.position.y=waveH(c.g.position.x,c.g.position.z,SL.t)+by;if(c.g.userData.tail)c.g.userData.tail.rotation.z=Math.sin(c.t*4)*.4;if(c.g.userData.segs)c.g.userData.segs.forEach((s,i)=>{s.position.z=Math.sin(c.t*4-i*.7)*.8;s.position.y=Math.sin(c.t*3-i*.6)*.5})
+  if(c.kind==='whale'&&Math.random()<dt*.08)particles(c.g.position.clone().setY(c.g.position.y+2),0xdff4ff,10,3)}}
+function fleetUpd(dt,foe){let i=0;for(const f of SL.fleet){if(f.dead){continue}const a=SL.h+Math.PI+(i%2?.6:-.6)*(1+Math.floor(i/2)*.5),dd=12+Math.floor(i/2)*7;i++;let tx=SL.ship.position.x+Math.cos(a)*dd,tz=SL.ship.position.z-Math.sin(a)*dd;const F=foe&&foe();if(F&&F.g.position.distanceTo(f.g.position)<50){const v=f.g.position.clone().sub(F.g.position);v.y=0;v.normalize();const ra=F.big?30:16;tx=F.g.position.x+v.x*ra+v.z*6;tz=F.g.position.z+v.z*ra-v.x*6;f.cd=(f.cd??rnd(1,3))-dt;if(f.cd<=0&&F.g.position.distanceTo(f.g.position)<(F.big?60:40)){f.cd=2.4;cannonFX(f.g.position);shootBall(f.g.position.clone().setY(1.5),F.aim?F.aim():F.g.position.clone().add(new THREE.Vector3(rnd(-1,1),.5,rnd(-1,1))),10,d=>F.hit(d,f))}}
+  const dx=tx-f.g.position.x,dz=tz-f.g.position.z,d=Math.hypot(dx,dz);if(d>1.5){const tg=Math.atan2(-dz,dx);let df=tg-f.h;while(df>Math.PI)df-=6.283;while(df<-Math.PI)df+=6.283;f.h+=clamp(df,-1.2*dt,1.2*dt);const s=Math.min(14,d*.8);f.g.position.x+=Math.cos(f.h)*s*dt;f.g.position.z-=Math.sin(f.h)*s*dt}f.g.rotation.y=f.h;f.g.position.y=waveH(f.g.position.x,f.g.position.z,SL.t)-.1;f.g.rotation.z=Math.sin(SL.t*1.3+i)*.05}}
+function seaCam(dt){const c=WD.cam,t=SL.ship.position;const cp=new THREE.Vector3(t.x+Math.sin(c.yaw)*Math.cos(c.pitch)*c.dist,t.y+2+Math.sin(c.pitch)*c.dist,t.z+Math.cos(c.yaw)*Math.cos(c.pitch)*c.dist);camera.position.lerp(cp,Math.min(1,dt*5));camera.lookAt(t.x,t.y+2,t.z);SL.sun.position.set(t.x+40,60,t.z+20);SL.sun.target.position.copy(t);updWater(t.x,t.z);if(SL.rain){SL.rain.position.set(t.x,0,t.z);const a=SL.rain.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.array[i*3+1]-dt*40;if(y<0)y=50;a.array[i*3+1]=y}a.needsUpdate=true}}
+function sailUpdate(dt){SL.t+=dt;SL.cd-=dt;const st=sailState();if(!st.built){seaCam(dt);return}shipMove(dt,SL.hullD.spd);const p=SL.ship.position;
+ const pirFoe=()=>{let b=null,bd=50;for(const o of SL.pir)if(!o.dead){const d=o.g.position.distanceTo(p);if(d<bd){bd=d;b=o}}for(const c of SL.sea)if(c.kind==='serpent'&&!c.dead){const d=c.g.position.distanceTo(p);if(d<bd){bd=d;b=c}}if(!b)return null;return{g:b.g,hit:(d)=>{b.hp-=d;flash(b.g);if(b.hp<=0&&!b.dead){b.dead=1;b.respawn=60;scene.remove(b.g);if(b.label)b.label.set('');addDNA(20);toast('🤝 夥伴幫你擊退了敵人！+20🧬')}}}};
+ seaCreaturesUpd(dt,pirFoe);fleetUpd(dt,pirFoe);updBalls(dt);
+ for(const o of SL.pir){if(o.dead){o.respawn-=dt;if(o.respawn<=0){o.dead=0;o.hp=o.max;o.g.position.copy(o.home);scene.add(o.g)}continue}const d=o.g.position.distanceTo(p);let tx=o.home.x+Math.cos(SL.t*.2+o.max)*15,tz=o.home.z+Math.sin(SL.t*.2)*15;if(d<45){tx=p.x+Math.cos(SL.t*.5)*16;tz=p.z+Math.sin(SL.t*.5)*16;o.cd-=dt;if(o.cd<=0&&d<34){o.cd=2.6;cannonFX(o.g.position);shootBall(o.g.position.clone().setY(1.5),p.clone().add(new THREE.Vector3(rnd(-2.5,2.5),.5,rnd(-2.5,2.5))),8,dd=>{if(SL.ship.position.distanceTo(p)<3.5||true){if(Math.random()<.7)sailHurt(dd)}})}}
+  const dx=tx-o.g.position.x,dz=tz-o.g.position.z,dd=Math.hypot(dx,dz);if(dd>1){const tg=Math.atan2(-dz,dx);let df=tg-o.h;while(df>Math.PI)df-=6.283;while(df<-Math.PI)df+=6.283;o.h+=clamp(df,-dt,dt);o.g.position.x+=Math.cos(o.h)*7*dt;o.g.position.z-=Math.sin(o.h)*7*dt}o.g.rotation.y=o.h;o.g.position.y=waveH(o.g.position.x,o.g.position.z,SL.t)-.1;o.label.set(`☠️ 黑帆海盜船 ❤️${Math.max(0,Math.round(o.hp))}`)}
+ const near=SL.isl.find(I=>Math.hypot(I.x-p.x,I.z-p.z)<I.r+10);if(near!==SL.dock){SL.dock=near;sailActions()}
+ for(const I of SL.isl){const t=st.tribes[I.i];I.label.set(`${st.found[I.i]?'🏝️':'❓'} ${st.found[I.i]?I.name:'未知的島嶼'}${t&&t.ally?' 🤝盟友':t?` ❤️${t.rel}/100`:''}`)}
+ let pr='';if(near)pr=near.kind==='tribe'&&st.found[near.i]?`🛖 ${near.name}：1 送禮（10🍎）· 2 交易 · E 補給`:`🏝️ 按 E 登上「${st.found[near.i]?near.name:'未知的島嶼'}」`;else{const c=nearSea(14);if(c&&(c.kind==='whale'||c.kind==='dolphin')&&!c.follow)pr=`${c.kind==='whale'?'🐋 大鯨魚':'🐬 海豚'}（友好 ${c.rel}/100）：G 餵魚（5🍎）· C 呼喚`;else if(c&&c.kind==='serpent')pr='🐍 海蛇要咬船了！按 F 開砲';else if(SL.t<12)pr='W 前進 · S 後退 · A/D 轉彎 · 拖曳滑鼠轉鏡頭 · 去發現 5 座島並和 1 個部落結盟！'}$('prompt').textContent=pr;
+ SL.hud=(SL.hud||0)-dt;if(SL.hud<=0){SL.hud=.25;const f=Object.keys(st.found).length,al=Object.values(st.tribes).filter(t=>t.ally).length;const fr=SL.sea.filter(c=>c.follow);setBars(bar('🚢 船身',st.hp,SL.maxhp,'linear-gradient(90deg,#ff5e7e,#ff9e9e)')+`<div id="statbox">${HULLS[st.hull].ic} ${S.creature.name}號 Lv.${st.upg+1} · 🍎 ${st.food} · 🪵 ${st.wood}<br>🗺️ 發現島嶼 ${f}/7（目標 5）<br>🤝 結盟部落 ${al}（目標 1）· 艦隊 ${SL.fleet.length+1} 艘<br>💚 海洋夥伴：${fr.length?fr.map(c=>c.kind==='whale'?'🐋':'🐬').join(''):'還沒有（G 餵食鯨魚/海豚）'}<br><small>E 登島 · F 開砲 · C 呼喚 · G 餵食 · M 地圖</small></div>`);updateStageBar();if(sailProgress()>=100&&!SL.told){SL.told=1;sfx.win();toast('⚔️ 艦隊集結完成！海平線上出現了敵人的黑帆艦隊……可以前往最終決戰了！',5000);sailActions()}}
+ updParticles(dt);seaCam(dt)}
+function openShipyard(){const st=sailState();const o=$('shipyard');const draw=()=>{o.innerHTML=`<div class="card" style="max-width:640px;text-align:center"><h2 style="color:#ffe27a;margin:0">🔨 造船廠：打造你的第一艘船</h2><p style="color:#bde;margin:4px 0 10px">${S.creature.name}部落要出海了！選擇船的樣子：</p>
+ <h3>船身</h3><div class="sy">${Object.entries(HULLS).map(([k,h])=>`<button data-h="${k}" class="${st.hull===k?'sel':''}"><em>${h.ic}</em><b>${h.n}</b><small>${h.d}<br>生命 ${h.hp} · 大砲 ${h.can}</small></button>`).join('')}</div>
+ <h3>船帆顏色</h3><div class="sy">${SAILC.map(c=>`<button data-c="${c}" class="sw ${st.col===c?'sel':''}" style="background:${c}"></button>`).join('')}</div>
+ <h3>船頭雕像</h3><div class="sy">${Object.entries(FIGS).map(([k,n])=>`<button data-f="${k}" class="${st.fig===k?'sel':''}"><b>${n}</b></button>`).join('')}</div>
+ <button class="mb" id="syGo">⛵ 下水啟航！</button></div>`;o.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{st.hull=b.dataset.h;sfx.click();draw()});o.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{st.col=b.dataset.c;sfx.click();draw()});o.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{st.fig=b.dataset.f;sfx.click();draw()});
+ $('syGo').onclick=()=>{st.built=true;st.hp=HULLS[st.hull].hp;o.classList.add('hide');sfx.win();save();enterStage('sail');toast('⛵ 出航！去探索星球的大海吧',3500)}};draw();o.classList.remove('hide')}
+// ----- final battle -----
+const BT={};
+function battleInit(){const st=sailState();if(!st.built){st.built=true}seaScene(true);clearLabels();$('c3d').classList.remove('hide');c2.classList.add('hide');$('bars').classList.remove('hide');
+ SL.hullD=HULLS[st.hull];SL.maxhp=SL.hullD.hp+st.upg*30+40;st.hp=SL.maxhp;const ship=buildShip({hull:st.hull,col:st.col,fig:st.fig,crew:1});scene.add(ship);SL.ship=ship;SL.v=0;SL.h=0;SL.cd=0;SL.isl=[];SL.pir=[];
+ SL.fleet=[];const al=Object.keys(st.tribes).filter(k=>st.tribes[k].ally);const sps=speciesList();const fl=[{sp:{d:{name:'族人護衛',color:S.creature.color}}},{sp:{d:{name:'族人護衛',color:S.creature.color2||'#fff'}}}].concat(al.map(k=>({sp:sps[(+k*3)%sps.length]})));
+ SL.fleet=[];for(const f of fl)sailAddFleet(f);SL.fleet.forEach(f=>{f.hp=80;f.max=80;f.label=addLabel('',()=>f.g.position.clone().setY(10.5))});
+ SL.sea=[];const fr=st.friends||{};const mk=(kind,n)=>{for(let i=0;i<n;i++){const g=seaCreatureMesh(kind);g.position.set(rnd(-15,-5),0,rnd(-10,10));scene.add(g);const c={kind,g,hp:999,max:999,h:0,t:rnd(0,5),cd:0,home:g.position.clone(),rel:100};SL.sea.push(c);seaMark(c)}};mk('whale',Math.max(1,fr.whale||0));mk('dolphin',Math.max(2,fr.dolphin||0));
+ BT.phase=1;BT.en=[];for(let i=0;i<6;i++){const g=buildShip({hull:i%3===0?'galleon':'sloop',col:'#1a1a1a',flag:'#aa1020',dark:1,fig:'shark'});const a=-.5+i*.2,d=95+(i%2)*14;g.position.set(Math.cos(a)*d,0,-Math.sin(a)*d);scene.add(g);const o={g,hp:i%3===0?150:100,max:i%3===0?150:100,h:Math.PI,cd:rnd(1,4)};o.label=addLabel('',()=>o.g.position.clone().setY(10));BT.en.push(o)}
+ BT.boss=null;BT.won=false;setMusic('battle');curProgress=()=>BT.phase===1?(6-BT.en.filter(o=>!o.dead).length)/6*50:50+(BT.boss?(1-BT.boss.hp/BT.boss.max)*50:0);
+ setActions([{t:'💥 開砲 F / 空白鍵',f:batFire},{t:'🗺️ 地圖 M',f:toggleMap}]);camera.position.set(-20,14,20);WD.cam.dist=34;WD.cam.yaw=Math.PI*.5+.5;WD.cam.pitch=.42;
+ $('bossbar').classList.add('hide');toast('⚔️ 黑帆艦隊來襲！擊沉所有敵艦（F / 空白鍵 開砲，自動瞄準最近的敵人）',5000);roarSnd(.5,'mid');
+ if(TEST&&Q.get('boss')){BT.en.forEach(o=>{o.dead=1;scene.remove(o.g);o.label.set('')});spawnBoss();BT.boss.rise=1;ship.position.set(-26,0,16);SL.h=.3;BT.boss.g.position.set(14,-1,-4);WD.cam.yaw=-.75;WD.cam.dist=46;WD.cam.pitch=.24}}
+function spawnBoss(){BT.phase=2;const g=new THREE.Group(),M=(c,x={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.45},x));const skin=M(0x3a2f6a),belly=M(0x8a7ad0);
+ const neck=[];for(let i=0;i<7;i++){const s=new THREE.Mesh(GEO.sph,i%2?skin:M(0x4a3a80));s.scale.setScalar(3.4-i*.12);g.add(s);neck.push(s)}const head=new THREE.Group();g.add(head);const hd=new THREE.Mesh(GEO.sph,skin);hd.scale.set(5,3.4,3.6);head.add(hd);const jaw=new THREE.Mesh(GEO.sph,belly);jaw.scale.set(4.4,1.4,3);jaw.position.set(1.6,-2.4,0);head.add(jaw);head.userData.jaw=jaw;
+ for(let i=0;i<8;i++)for(const s of[-1,1]){const t=new THREE.Mesh(GEO.cone,M(0xfff3d6));t.scale.set(.35,1.2,.35);t.rotation.z=Math.PI;t.position.set(5-i*.7,-1.1,s*(2.2-i*.1));head.add(t)}
+ for(const s of[-1,1]){const e=new THREE.Mesh(GEO.sph,M(0xffee44,{emissive:0xffaa00,emissiveIntensity:1.2}));e.scale.set(.9,.7,.6);e.position.set(3.4,1.4,s*2.6);head.add(e);const pu=new THREE.Mesh(GEO.sphLo,M(0x111111));pu.scale.set(.25,.6,.3);pu.position.set(3.9,1.4,s*2.9);head.add(pu);const h=new THREE.Mesh(GEO.cone,M(0xd8d0ff));h.scale.set(.7,3.4,.7);h.rotation.z=.6;h.position.set(-1.5,3.4,s*1.8);head.add(h)}
+ for(let i=0;i<5;i++){const f=new THREE.Mesh(GEO.cone,M(0xb06aff,{emissive:0x401060}));f.scale.set(.6,2.6,.25);f.position.set(-2.5-i*.2,2+i*.1,0);neck[i+1]&&neck[i+1].add(f)}
+ const tents=[];for(let k=0;k<6;k++){const tg=new THREE.Group();const a=k/6*6.283;tg.position.set(Math.cos(a)*16,0,Math.sin(a)*16);for(let i=0;i<7;i++){const s=new THREE.Mesh(GEO.sph,i%2?skin:belly);s.scale.setScalar(1.6-i*.18);tg.add(s)}g.add(tg);tents.push(tg)}
+ g.scale.setScalar(1.25);g.position.set(SL.ship.position.x+70,-30,SL.ship.position.z-10);scene.add(g);const mats=[];g.traverse(m=>{if(m.isMesh&&m.material.emissive)mats.push(m.material)});g.userData.mats=mats;
+ BT.boss={g,head,neck,tents,hp:1800,max:1800,t:0,atk:3,rise:0,roar:2,aim:null};BT.boss.label=addLabel('',()=>head.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,7,0)),'lb fierce');
+ $('bossbar').classList.remove('hide');roarSnd(1,'deep');setTimeout(()=>roarSnd(1,'thunder'),700);toast('🌊 海面在翻騰……深淵巨海獸「利維坦」出現了！這就是最終頭目！',5500);setActions([{t:'💥 開砲 F / 空白鍵',f:batFire},{t:'🗺️ 地圖 M',f:toggleMap}])}
+function bossFoe(){const B=BT.boss;if(!B||B.hp<=0||B.rise<1)return null;return{g:B.g,big:true,aim:()=>B.head.getWorldPosition(new THREE.Vector3()),hit:(d)=>bossHit(d)}}
+function enemyFoe(){let b=null,bd=1e9;const p=SL.ship.position;for(const o of BT.en)if(!o.dead){const d=o.g.position.distanceTo(p);if(d<bd){bd=d;b=o}}if(!b)return bossFoe();return{g:b.g,hit:(d)=>enHit(b,d)}}
+function enHit(o,d){if(o.dead)return;o.hp-=d;flash(o.g);floatText(o.g.position.clone().setY(5),'-'+Math.round(d),'#ffd0a0');if(o.hp<=0){o.dead=1;o.label.set('');particles(o.g.position.clone().setY(2),0xff8a3a,24,8);noiseHit(.6,{f:300,v:.4,q:.5});const g=o.g;let k=0;const sink=setInterval(()=>{g.position.y-=.12;g.rotation.z+=.02;if(++k>40){clearInterval(sink);scene.remove(g)}},40);addDNA(15);
+  if(BT.en.every(e=>e.dead)){sfx.win();toast('🏆 黑帆艦隊全滅！……等等，海底傳來巨大的震動……',4000);setTimeout(spawnBoss,3500)}}}
+function bossHit(d){const B=BT.boss;if(!B||B.hp<=0)return;B.hp-=d;if(!B.ft||B.t-B.ft>.4){B.ft=B.t;flash(B.g,0x601030)}floatText(B.head.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(rnd(-2,2),5,0)),'-'+Math.round(d),'#ffe27a');if(B.hp<=0)bossDie()}
+function bossDie(){const B=BT.boss;B.hp=0;B.dying=1;roarSnd(1.2,'deep');particles(B.head.getWorldPosition(new THREE.Vector3()),0xb06aff,40,12);$('bossbar').classList.add('hide');B.label.set('');BT.won=true;S.done.battle=1;save();setTimeout(()=>{sfx.win();showEnding()},3200)}
+function showEnding(){const st=sailState();const al=Object.values(st.tribes).filter(t=>t.ally).length;const fr=SL.sea.filter(c=>c.follow).length;$('endov').innerHTML=`<div class="card" style="text-align:center;max-width:620px"><div style="font-size:70px">🏆🌊🐉</div><h1 style="color:#ffe27a;margin:4px 0">恭喜通關！</h1><h2 style="margin:0 0 8px">你打敗了深淵巨海獸「利維坦」</h2><p style="font-size:17px;color:#e6f6fb">從${PLANETN()}原始海洋裡的一顆小細胞，演化成第 ${S.gen||1} 代的「${S.creature.name}」，建立部落、造船出海，最後帶領艦隊守護了整顆星球！</p><p style="color:#9cd">🧬 DNA ${Math.floor(S.dna)} · 型態 ${S.form?FORMS[S.form].ic+FORMS[S.form].n:'—'} · 🤝 結盟部落 ${al} · 💚 海洋夥伴 ${fr} · 🚢 艦隊 ${SL.fleet.filter(f=>!f.dead).length+1} 艘</p><h3 style="color:#8fffe1">— 演化之旅　完 —</h3><button class="mb" id="btnEndStay">繼續在海上逛逛</button><button class="mb alt" id="btnEndNew">從細胞重新開始</button></div>`;$('endov').classList.remove('hide');$('btnEndStay').onclick=()=>$('endov').classList.add('hide');$('btnEndNew').onclick=()=>{localStorage.removeItem(SAVE_KEY);location.reload()}}
+function batFire(){initAudio();if(SL.cd>0)return;const st=sailState();SL.cd=.75;const p=SL.ship.position;cannonFX(p);const F=enemyFoe();if(!F)return;const tgt=F.aim?F.aim():F.g.position;if(tgt.distanceTo(p)>(F.big?75:55)){toast('太遠了，靠近一點再開砲！');return}const dmg=16+st.upg*5;for(let i=0;i<SL.hullD.can+1;i++)setTimeout(()=>{const F2=enemyFoe();if(!F2)return;const t2=F2.aim?F2.aim():F2.g.position.clone().setY(.5);shootBall(p.clone().setY(1.5),t2.clone().add(new THREE.Vector3(rnd(-1,1),0,rnd(-1,1))),dmg,d=>F2.hit(d))},i*140)}
+function battleUpdate(dt){SL.t+=dt;SL.cd-=dt;const st=sailState();if(!BT.won||true)shipMove(dt,SL.hullD.spd*1.1);const p=SL.ship.position;if(KEYS.Space&&SL.cd<=0)batFire();
+ const foe=()=>enemyFoe();seaCreaturesUpd(dt,foe);fleetUpd(dt,foe);updBalls(dt);
+ // enemies
+ for(const o of BT.en){if(o.dead)continue;let tg=SL.ship,bd=o.g.position.distanceTo(p);for(const f of SL.fleet)if(!f.dead){const d=f.g.position.distanceTo(o.g.position);if(d<bd){bd=d;tg=f.g}}const v=o.g.position.clone().sub(tg.position);v.y=0;v.normalize();const tx=tg.position.x+v.x*20+v.z*8,tz=tg.position.z+v.z*20-v.x*8;const dx=tx-o.g.position.x,dz=tz-o.g.position.z,dd=Math.hypot(dx,dz);if(dd>1){const tgA=Math.atan2(-dz,dx);let df=tgA-o.h;while(df>Math.PI)df-=6.283;while(df<-Math.PI)df+=6.283;o.h+=clamp(df,-dt,dt);o.g.position.x+=Math.cos(o.h)*8*dt;o.g.position.z-=Math.sin(o.h)*8*dt}o.g.rotation.y=o.h;o.g.position.y=waveH(o.g.position.x,o.g.position.z,SL.t)-.1;
+  o.cd-=dt;if(o.cd<=0&&bd<42){o.cd=rnd(2.4,3.6);cannonFX(o.g.position);const target=tg;shootBall(o.g.position.clone().setY(1.5),target.position.clone().add(new THREE.Vector3(rnd(-2,2),.5,rnd(-2,2))),9,d=>{if(target===SL.ship){if(Math.random()<.75)sailHurt(d)}else{const f=SL.fleet.find(f=>f.g===target);if(f&&!f.dead){f.hp-=d;flash(f.g);if(f.hp<=0){f.dead=1;f.label.set('');scene.remove(f.g);toast(`💔 盟友的船「${f.name}」退出戰場了`)}}}})}
+  o.label.set(`☠️ 黑帆戰艦 ❤️${Math.max(0,Math.round(o.hp))}/${o.max}`)}
+ // boss
+ const B=BT.boss;if(B){B.t+=dt;if(B.dying){B.g.position.y-=dt*4;B.g.rotation.z+=dt*.2}else{B.rise=Math.min(1,B.rise+dt*.25);
+  const bp=B.g.position;const d=Math.hypot(bp.x-p.x,bp.z-p.z);if(d>40){bp.x+=(p.x-bp.x)/d*3*dt;bp.z+=(p.z-bp.z)/d*3*dt}bp.y=lerp(-30,-1,B.rise);
+  const ang=Math.atan2(-(p.z-bp.z),p.x-bp.x);B.g.rotation.y=ang;
+  B.neck.forEach((s,i)=>{s.position.set(i*.6+Math.sin(B.t*1.2-i*.5)*.8,i*1.9,Math.cos(B.t-i*.4)*.8)});B.head.position.set(4.5+Math.sin(B.t*1.2)*1.2,14+Math.sin(B.t*.9)*1,Math.cos(B.t)*1);B.head.rotation.z=-.25+Math.sin(B.t*1.3)*.08;B.head.userData.jaw.rotation.z=-.15-Math.max(0,Math.sin(B.t*2))*.25;
+  B.tents.forEach((tg,k)=>{tg.children.forEach((s,i)=>{s.position.set(Math.sin(B.t*2+k+i*.5)*i*.4,i*1.5+Math.max(0,Math.sin(B.t*1.5+k))*i*.6,Math.cos(B.t*1.7+k+i*.4)*i*.4)})});
+  if(B.rise>=1){B.atk-=dt;if(B.atk<=0&&!B.aim){B.atk=B.hp<B.max/2?2.6:3.6;const ts=[SL.ship,...SL.fleet.filter(f=>!f.dead).map(f=>f.g)];const tg=Math.random()<.65?SL.ship:ts[Math.floor(Math.random()*ts.length)];const r=new THREE.Mesh(new THREE.RingGeometry(4.5,6,32),new THREE.MeshBasicMaterial({color:0xff2244,transparent:true,opacity:.8,side:THREE.DoubleSide}));r.rotation.x=-Math.PI/2;r.position.copy(tg.position).setY(.6);scene.add(r);B.aim={r,t:1.6,pos:tg.position.clone()}}
+   if(B.aim){B.aim.t-=dt;B.aim.r.scale.setScalar(1+Math.sin(B.aim.t*20)*.08);if(B.aim.t<=0){const ap=B.aim.pos;scene.remove(B.aim.r);B.aim=null;particles(ap.clone().setY(1),0xdff4ff,26,10);noiseHit(.5,{f:200,v:.45,q:.6});tone(60,.5,{v:.35,to:30});if(SL.ship.position.distanceTo(ap)<6.5){sailHurt(B.hp<B.max/2?24:18);toast('🐙 被觸手拍到了！看到紅圈要快躲開')}for(const f of SL.fleet)if(!f.dead&&f.g.position.distanceTo(ap)<6.5){f.hp-=20;flash(f.g);if(f.hp<=0){f.dead=1;f.label.set('');scene.remove(f.g);toast(`💔 盟友的船「${f.name}」退出戰場了`)}}}}
+   B.roar-=dt;if(B.roar<=0){B.roar=rnd(7,10);roarSnd(1,'deep');floatText(B.head.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,6,0)),'🐉 吼嗚嗚嗚——！！','#ff9a7a');if(d<45){SL.v*=.3;toast('🌊 巨海獸的怒吼掀起大浪！')}}}
+  B.label.set(`🐉 深淵巨海獸「利維坦」`);$('bossbar').innerHTML=`<b>🐉 深淵巨海獸「利維坦」</b><div><i style="width:${B.hp/B.max*100}%"></i></div>`}}
+ for(const f of SL.fleet)if(f.label&&!f.dead)f.label.set(`🤝 ${f.name} ❤️${Math.max(0,Math.round(f.hp))}`);
+ const left=BT.en.filter(o=>!o.dead).length;$('prompt').textContent=BT.won?'🏆 勝利！':BT.phase===1?`⚔️ 擊沉黑帆艦隊！剩下 ${left} 艘 · F/空白鍵 開砲 · WASD 開船`:B&&B.aim?'⚠️ 紅圈是觸手要拍下來的地方，快開船躲開！':'🐉 打倒深淵巨海獸！靠近一點開砲，夥伴和艦隊會一起攻擊';
+ SL.hud=(SL.hud||0)-dt;if(SL.hud<=0){SL.hud=.25;const fa=SL.fleet.filter(f=>!f.dead).length,fr=SL.sea.filter(c=>c.follow);setBars(bar('🚢 船身',st.hp,SL.maxhp,'linear-gradient(90deg,#ff5e7e,#ff9e9e)')+`<div id="statbox">${HULLS[st.hull].ic} ${S.creature.name}號（旗艦）<br>🤝 盟友艦隊：${fa} 艘 · 💚 海洋夥伴：${fr.map(c=>c.kind==='whale'?'🐋':'🐬').join('')}<br>${BT.phase===1?`☠️ 敵艦剩下 ${left}/6`:'🐉 最終頭目戰！'}</div>`);updateStageBar()}
+ updParticles(dt);seaCam(dt)}
 // ---------- MAIN ----------
 const KEYS={};let STAGE='menu';
-function hideAllStageUI(){['editor','cellpanel','social','modscreen'].forEach(i=>$(i).classList.add('hide'));$('prompt').textContent='';setActions([]);setBars('');CR.social=null;TR.social=null;TR.raid=null;if(typeof MOD!=='undefined'){MOD.open=false;PAUSED=false}}
+function hideAllStageUI(){['editor','cellpanel','social','modscreen','shipyard','bossbar','formov'].forEach(i=>$(i).classList.add('hide'));$('prompt').textContent='';setActions([]);setBars('');CR.social=null;TR.social=null;TR.raid=null;if(typeof MOD!=='undefined'){MOD.open=false;PAUSED=false}}
 function enterStage(st){hideAllStageUI();clearLabels();S.stage=st;STAGE=st;$('hud').classList.remove('hide');$('menuBtn').classList.remove('hide');
- if(st==='cell'){if(!S.diet){$('diet').classList.remove('hide');STAGE='diet';return}cellInit()}
- else if(st==='editor')edInit();else if(st==='creature')crInit();else if(st==='tribe')trInit();
+ if(st==='cell'){cellInit();if(!S.form)setTimeout(()=>toast('🍽️ 你的第一口食物會決定基本型態！🌿藻類→草食型　🥩肉→掠食型　💧清泉→吸管濾食型',6000),900)}
+ if(st==='creature'||st==='tribe'||st==='sail'||st==='battle'){if(!S.creature||st==='creature'&&!S.done.cell_c){S.creature=autoCreature();S.done.cell_c=1}}
+ if(st==='editor'){st='creature';S.stage=STAGE='creature'}
+ if(st==='creature')crInit();else if(st==='tribe')trInit();else if(st==='sail')sailInit();else if(st==='battle')battleInit();
  setDNA();updateStageBar();save()}
-function goStage(st){fade(STNAME[st]||'',{editor:'設計一隻屬於你的生物',creature:'走上陸地，認識島上的鄰居',tribe:'變得聰明，建立你的部落',cell:'在潮池裡吃東西長大'}[st],()=>enterStage(st))}
+function goStage(st){fade(STNAME[st]||'',{creature:'走上陸地，吃什麼就會變得像什麼',tribe:'變得聰明，建立你的部落',cell:'在原始海洋星球上吃東西長大',sail:'造一艘船，探索星球的大海',battle:'集結艦隊，迎戰黑帆艦隊與深海巨獸'}[st],()=>enterStage(st))}
 function showMenu(){STAGE='menu';$('menu').classList.remove('hide');$('btnCont').classList.toggle('hide',!loadSave());$('hud').classList.add('hide');$('menuBtn').classList.add('hide');hideAllStageUI();setMusic('menu')}
 $('btnNew').onclick=()=>{initAudio();sfx.click();if(loadSave()&&!confirm('要從頭開始嗎？舊的進度會被覆蓋。'))return;S=newSave();$('menu').classList.add('hide');goStage('cell')};
-$('btnCont').onclick=()=>{initAudio();sfx.click();S=loadSave();$('menu').classList.add('hide');goStage(S.stage)};
+$('btnCont').onclick=()=>{initAudio();sfx.click();S=loadSave();if(S.stage==='editor')S.stage='creature';$('menu').classList.add('hide');goStage(S.stage)};
 $('btnHelp').onclick=()=>{initAudio();sfx.click();$('help').classList.remove('hide')};$('btnHelpBack').onclick=()=>{sfx.click();$('help').classList.add('hide')};
 $('menuBtn').onclick=()=>{save();sfx.click();showMenu()};
 $('muteBtn').onclick=()=>{initAudio();AU.muted=!AU.muted;$('muteBtn').textContent=AU.muted?'🔇':'🔊';if(AU.master)AU.master.gain.value=AU.muted?0:.8};
@@ -1124,17 +1347,21 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;initAudio();
  KEYS[e.code]=true;
  if(STAGE==='creature'){if(e.code==='Digit1')crSocialKey('sing');if(e.code==='Digit2')crSocialKey('dance');if(e.code==='Digit3')crSocialKey('pose');if(e.code==='KeyF')crAttack();if(e.code==='KeyE')crUse();if(e.code==='KeyQ')crCharge();if(e.code==='KeyZ')crSpit();if(e.code==='KeyX')crFlash();if(e.code==='KeyR')crRoar();if(e.code==='Space'&&CR.onGround){CR.vy=8.5+trLv('creature','bounce')*16+trLv('creature','wing')*6;CR.onGround=false;sfx.jump()}}
  if(STAGE==='tribe'){if(TR.social){if(e.code==='Digit1')trShowKey('sing');if(e.code==='Digit2')trShowKey('dance');if(e.code==='Digit3')trShowKey('pose')}else{if(e.code==='Digit1')trRivalAct('gift');if(e.code==='Digit2')trRivalAct('show');if(e.code==='Digit3')trRivalAct('raid')}if(e.code==='KeyG')trGather();if(e.code==='KeyR')trRecruit();if(e.code==='KeyT')trTame();if(e.code==='Space'&&TR.vy===0){TR.vy=8;sfx.jump()}}
- if(STAGE==='cell'&&e.code==='KeyQ')cellShock();if(STAGE==='cell'&&e.code==='KeyF'){for(const k in KEYS)KEYS[k]=false;openMod()}if(STAGE==='cell'&&e.code==='KeyR')cellRoar();
+ if(STAGE==='cell'&&e.code==='KeyQ')cellShock();if(STAGE==='cell'&&e.code==='KeyP')togglePlanet();if(STAGE==='creature'){if(e.code==='KeyC')crCall();if(e.code==='KeyG')crFeed()}
+ if(STAGE==='sail'){if(e.code==='KeyW'||e.code==='KeyS'||e.code==='KeyA'||e.code==='KeyD'){}if(e.code==='KeyE')sailUse();if(e.code==='KeyF'||e.code==='Space')sailFire();if(e.code==='KeyC')sailCall();if(e.code==='KeyG')sailFeed();if(e.code==='Digit1')sailTribe('gift');if(e.code==='Digit2')sailTribe('trade')}
+ if(STAGE==='battle'){if(e.code==='KeyF'||e.code==='Space')batFire()}
+ if(STAGE==='cell'&&e.code==='KeyF'){for(const k in KEYS)KEYS[k]=false;openMod()}if(STAGE==='cell'&&e.code==='KeyR')cellRoar();
  if(e.code==='Space')e.preventDefault()});
 addEventListener('keyup',e=>{KEYS[e.code]=false});
 addEventListener('blur',()=>{for(const k in KEYS)KEYS[k]=false});
 const c3=$('c3d');let drag=null;
 addEventListener('pointermove',e=>{if(STAGE==='cell'){CL.mx=e.clientX;CL.my=e.clientY;CL.mInside=true}});
+c2.addEventListener('wheel',e=>{if(STAGE==='cell'){CL.zmT=clamp((CL.zmT??1)*(e.deltaY>0?.8:1.25),.001,1.6)}},{passive:true});
 c2.addEventListener('pointerdown',e=>{initAudio();CL.mx=e.clientX;CL.my=e.clientY;CL.mInside=true});
-c3.addEventListener('pointerdown',e=>{initAudio();if(STAGE==='creature'||STAGE==='tribe'){drag={x:e.clientX,y:e.clientY,moved:0};c3.setPointerCapture(e.pointerId)}});
+c3.addEventListener('pointerdown',e=>{initAudio();if(STAGE==='creature'||STAGE==='tribe'||STAGE==='sail'||STAGE==='battle'){drag={x:e.clientX,y:e.clientY,moved:0};c3.setPointerCapture(e.pointerId)}});
 c3.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;WD.cam.yaw-=dx*.006;WD.cam.pitch=clamp(WD.cam.pitch+dy*.004,.08,1.25)});
 c3.addEventListener('pointerup',e=>{if(drag&&drag.moved<6&&STAGE==='creature')crAttack();drag=null});
-c3.addEventListener('wheel',e=>{if(WD.cam){WD.cam.dist=clamp(WD.cam.dist+e.deltaY*.01,5,28)}},{passive:true});
+c3.addEventListener('wheel',e=>{if(WD.cam){WD.cam.dist=clamp(WD.cam.dist+e.deltaY*.01*(STAGE==='sail'||STAGE==='battle'?3:1),5,STAGE==='sail'||STAGE==='battle'?70:28)}},{passive:true});
 addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(STAGE==='editor')edApplyView()});
 // loop
 let last=performance.now();
@@ -1143,7 +1370,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  if(MOD.open){modDraw(dt)}
  else if(STAGE==='cell'){cellUpdate(dt);cellDraw()}
  else if(STAGE==='menu'||STAGE==='diet'){menuDraw(dt)}
- else if(scene){if(STAGE==='editor'){edUpdate(dt);edDraw.t=(edDraw.t||0)+dt}else if(STAGE==='creature')crUpdate(dt);else if(STAGE==='tribe')trUpdate(dt);renderer.render(scene,camera);updateLabels(camera,dt)}
+ else if(scene){if(STAGE==='editor'){edUpdate(dt);edDraw.t=(edDraw.t||0)+dt}else if(STAGE==='creature')crUpdate(dt);else if(STAGE==='tribe')trUpdate(dt);else if(STAGE==='sail')sailUpdate(dt);else if(STAGE==='battle')battleUpdate(dt);renderer.render(scene,camera);updateLabels(camera,dt)}
  if(!MOD.open)mapTick(dt);
 }catch(err){console.error(err);if(!loop.err){loop.err=1;toast('⚠️ 出錯了：'+err.message,6000)}}}
 // menu background: drifting cells
@@ -1152,13 +1379,14 @@ function menuDraw(dt){c2.classList.remove('hide');const W=Math.round(innerWidth*
  for(const c of MB.cells){c.x+=Math.cos(c.a)*c.s*dt;c.y+=Math.sin(c.a)*c.s*dt;c.a+=Math.sin(MB.t+c.h)*dt*.3;if(c.x<-.1)c.x=1.1;if(c.x>1.1)c.x=-.1;if(c.y<-.1)c.y=1.1;if(c.y>1.1)c.y=-.1;drawBlob(c.x*w,c.y*h,c.r,c.a,MB.t,{ph:c.h,fill:`hsl(${c.h},65%,62%)`,inner:`hsl(${c.h},70%,85%)`,edge:`hsl(${c.h},60%,35%)`,flag:true,alpha:.55})}}
 // boot
 (function boot(){
- if(TEST){S=newSave();S.dna=120;S.growth=TEST==='cell'?35:100;if(TEST!=='cell'){S.done.cell=1;S.diet='herb'}if(TEST==='creature'||TEST==='tribe'){S.done.editor=1;S.creature=defaultCreature('herb');S.creature.parts.push({t:'antenna',s:0,a:1.3},{t:'spike',s:2,a:1.6},{t:'spike',s:3,a:1.5},{t:'arm',s:1,a:-.3})}if(TEST==='tribe')S.done.creature=1;
-  if(Q.get('dna')){S.dnaC={self:30,spiky:22,shock:24,photo:16,shell:12,swift:6};S.tierC={spike:2,shock:2,regen:1,shell:1};S.dnaK={self:28,horn:30,turtle:16,shroom:14,kelp:18,berry:6,c_shock:5};S.tierK={horn:2,shell:2,glow:1,leaf:2};S.unlocked.horn=1;S.unlocked.shell=1;S.unlocked.leaf=1;if(S.creature)S.creature.parts=S.creature.parts.filter(p=>p.t!=='spike'&&p.t!=='arm')}
-  if(TEST==='menu'){showMenu()}else{$('menu').classList.add('hide');if(TEST==='cell'){S.diet='herb';S.cellUnl={filter:1,spike:1,flag:1,straw:1,eye:1};S.cellParts=[{t:'filter',a:0},{t:'flag',a:3.14},{t:'spike',a:.9},{t:'eye',a:-.6}];if(Q.get('mod')){S.cellUnl.armor=1;S.cellUnl.jaw=1;S.cellParts.push({t:'straw',a:-.25},{t:'armor',a:2.2})}syncCellOn()}enterStage(TEST);
+ if(TEST){S=newSave();S.dna=120;S.growth=TEST==='cell'?35:100;if(TEST!=='cell'){S.done.cell=1;S.diet='herb'}if(TEST!=='cell'&&TEST!=='menu'){S.form='herb';S.diet='herb';S.dnaC={self:30,swift:20,eye:12};S.dnaK={self:40,deer:22,horn:14,c_swift:8};S.gen=2;S.creature=autoCreature();S.done.cell_c=1}if(['tribe','sail','battle'].includes(TEST))S.done.creature=1;if(['sail','battle'].includes(TEST)){S.done.tribe=1;const st=sailState();st.built=true;st.hull=TEST==='battle'?'galleon':'sloop';st.col='#ff6b6b';st.found={0:1,1:1,3:1};st.tribes={0:{rel:100,ally:1},2:{rel:40,ally:0}};st.friends={whale:1,dolphin:2};st.food=40;st.wood=30}if(TEST==='battle')S.done.sail=1;
+  if(Q.get('dna')&&TEST!=='sail'&&TEST!=='battle'){S.dnaC={self:30,spiky:22,shock:24,photo:16,shell:12,swift:6};S.tierC={spike:2,shock:2,regen:1,shell:1};S.dnaK={self:28,horn:30,turtle:16,shroom:14,kelp:18,berry:6,c_shock:5};S.tierK={horn:2,shell:2,glow:1,leaf:2};S.unlocked.horn=1;S.unlocked.shell=1;S.unlocked.leaf=1;if(S.creature)S.creature=autoCreature()}
+  if(TEST==='menu'){showMenu()}else{$('menu').classList.add('hide');if(TEST==='cell'){if(!Q.get('fresh')){S.form='herb';S.diet='herb'}S.cellUnl={filter:1,spike:1,flag:1,straw:1,eye:1};S.cellParts=[{t:'filter',a:0},{t:'flag',a:3.14},{t:'spike',a:.9},{t:'eye',a:-.6}];if(Q.get('mod')){S.cellUnl.armor=1;S.cellUnl.jaw=1;S.cellParts.push({t:'straw',a:-.25},{t:'armor',a:2.2})}syncCellOn()}enterStage(TEST);
    if(Q.get('mod')&&TEST==='cell'){MOD.sel='jaw';openMod();MOD.mx=420;MOD.my=150;MOD.inside=true}
+   if(Q.get('planet')&&TEST==='cell'){CL.zmT=.001}
    if(Q.get('map'))setTimeout(()=>{if(!MAPS.big)toggleMap()},600)}
   window.__ready=true}
  else{S=loadSave()||newSave();showMenu()}
  requestAnimationFrame(loop)})();
-window.__dbg={get S(){return S},WD,MOD,MAPS,openMod,closeMod,toggleMap,crRoar,cellRoar,spawnPredator,CR,TR,CL,ED,crSocialKey,goStage,crAttack,crUse,trGather,trRivalAct,trRecruit,crKill};
+window.__dbg={get S(){return S},SL,BT,spawnBoss,bossHit,crFeed,crCall,crLayEgg,sailUse,WD,MOD,MAPS,openMod,closeMod,toggleMap,crRoar,cellRoar,spawnPredator,CR,TR,CL,ED,crSocialKey,goStage,crAttack,crUse,trGather,trRivalAct,trRecruit,crKill};
 </script></body></html>
